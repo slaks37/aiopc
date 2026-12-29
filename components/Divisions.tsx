@@ -218,7 +218,7 @@ function Branch({ index }: { index: number }) {
   );
 }
 export const brands = [
-  { name: "Muse", icon: "/agents/muse.webp" },
+  { name: "Muse", icon: "/agents/muse.svg" },
   { name: "GPT Dots", icon: "/agents/dots.svg" },
   { name: "Claude Duet", icon: "/agents/duet.svg" },
 ];
@@ -284,19 +284,6 @@ export function Network({
           <i />
           Putar otomatis
         </button>
-        <div className="brandPicker" role="group" aria-label="Pilih agen AI">
-          {brands.map(({ name, icon }, i) => (
-            <button
-              key={name}
-              aria-label={name}
-              aria-pressed={i === provider}
-              onClick={() => setProvider(i)}
-            >
-              <img src={icon} width={24} height={24} alt="" />
-              <span>{name}</span>
-            </button>
-          ))}
-        </div>
         <span>
           <b>8</b> divisi · <b>{count}</b> tugas
         </span>
@@ -317,33 +304,20 @@ export function Network({
               <Branch index={index} />
             </g>
           ))}
-          <circle cx="360" cy="240" r="76" fill="white" stroke="#f2d3bd" />
-          <g transform="translate(360 240)">
-            <circle
-              className="orbit"
-              r="69"
-              fill="none"
-              stroke="#ff9651"
-              strokeWidth="2.3"
-              strokeDasharray="1 7"
-              strokeLinecap="round"
-            />
-          </g>
         </svg>
-        <button
-          className="coreTap"
-          aria-label="Tampilkan semua divisi"
-          onClick={() => pick(-1)}
-        >
-          <img
-            key={brand.name}
-            src={brand.icon}
-            alt={brand.name}
-            width="70"
-            height="70"
-          />
-          <span>{brand.name}</span>
-        </button>
+        <div className="brandPicker" role="group" aria-label="Pilih agen AI">
+          {brands.map(({ name, icon }, i) => (
+            <button
+              key={name}
+              aria-label={name}
+              aria-pressed={i === provider}
+              onClick={() => setProvider(i)}
+            >
+              <img src={icon} width={46} height={46} alt="" />
+              <span>{name}</span>
+            </button>
+          ))}
+        </div>
         {order.map((id, i) => {
           const { name, icon: Icon } = divisions[id];
           const [left, top] = hubs[i];
