@@ -4544,3 +4544,63 @@ button.fileItem svg:last-child {
 .mentorRhythm {grid-template-columns:1fr;gap:16px}
 .mentorRhythm p {margin-top:5px}
 }
+
+.founderSupport {
+  display:grid;grid-template-columns: 57% 1fr;
+  margin-top:30px;border:1px solid #eeded4;border-radius:24px;overflow:hidden;
+}
+.founderMap {
+  position:relative;container-type:inline-size;isolation:isolate;
+  background:radial-gradient(#edbca875 1px,transparent 1px) center/16px 16px,radial-gradient(ellipse,#ffdfbf,#fffbf6 70%);
+}
+.founderMap:before {content:"";display:block;padding-top:66%}
+.founderMap>svg {position:absolute;inset:0;width:100%;height:100%;stroke:#daaa8c;stroke-width:.3}
+.founderMap [data-selected=true] {stroke:#ea5d12;stroke-width:.55}
+.supportPulse {stroke:#ff6000;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:.2 24.8}
+@media(prefers-reduced-motion:no-preference){
+  .supportPulse {animation:signalTravel 3s linear infinite}
+}
+.founderMap button,.founderPortrait {
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+}
+.founderPortrait {
+  width:29%;aspect-ratio:1;left:50%;top:52%;border-radius:50%;background:#ff983c;
+  box-shadow:0 0 0 5px white,0 0 0 6px #ffaf78,0 6px 25px #ab3f0024;
+}
+.founderPortrait img {width:100%;height:100%;object-fit:contain;border-radius:50%}
+.founderPortrait b {position:absolute;bottom:-3%;color:white;background:#1c1923;padding:.54em .95em;font-size:clamp(10px,2.3cqw,17px);border-radius:30px;white-space:nowrap}
+.founderMap button {width:26%;gap:1.2cqw;min-height:clamp(50px,9cqw,68px);padding:6px;border-radius:16px;background:white;border:1px solid #f0d2bd;box-shadow:0 5px 14px #9636000c;font-size:clamp(12px,2.15cqw,17px);font-weight:800;line-height:1.2}
+.founderMap button svg {width:3.6cqw;height:3.6cqw;color:var(--red);flex:none}
+.founderMap button:hover {border-color:var(--red)}
+.founderMap button[aria-pressed=true] {background:var(--red);color:white;border-color:transparent;box-shadow:0 5px 20px #ba43002e}
+.founderMap button[aria-pressed=true] svg {color:white}
+.roleBrief {align-self:center;padding:clamp(24px,3vw,46px)}
+.roleBrief h3 {font-size:clamp(28px,3vw,42px);margin:8px 0 12px}
+.roleBrief p,.founderProfiles dd {font-size:16px;line-height:1.6}
+.roleBrief b {display:block;border-top:1px solid #eeded4;padding-top:20px;margin:20px 0 6px;font-size:16px}
+.founderProfiles {margin-top:32px;border-block:1px solid #eeded4}
+.founderProfiles summary {cursor:pointer;font-size:18px;font-weight:750;padding:20px 0}
+.founderProfiles dl>div {display:grid;grid-template-columns:40% 1fr;gap:16px;padding:14px 0;border-top:1px solid #f1eae4}
+.founderProfiles dt {font-size:16px;font-weight:700}
+@media(max-width:920px){
+  .founderSupport {grid-template-columns:1fr}
+  .founderProfiles dl>div {grid-template-columns:1fr;gap:4px}
+}
+@container(max-width:540px){
+  .founderMap button {flex-direction:column;width:27%;min-height:63px;font-size:clamp(10px,3.25cqw,14px);border-radius:12px;padding:5px 2px}
+  .founderMap button svg {width:19px;height:19px}
+}
+@media(max-width:600px){
+  .founderMap:before {padding-top:102%}
+  .founderMap button:nth-of-type(2){width:38%}
+  .roleBrief {padding:20px}
+}
+.founderPortrait::before {
+  content: "";
+  position: absolute;
+  inset: -8% 0 8%;
+  background: url("/art/key-sm.webp") center / 100% 100% no-repeat;
+  z-index: 1;
+}
+.founderPortrait b {z-index:2}

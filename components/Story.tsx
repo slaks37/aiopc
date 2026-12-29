@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { roles, type Catalog } from "@/lib/catalog";
 import { ScrollObjects } from "./ScrollObjects";
+import { FounderMap, FounderProfiles } from "./FounderMap";
 import { DeskStage } from "./DeskStage";
 import { Facts } from "./Explore";
 import { event } from "./Tracking";
@@ -479,16 +480,17 @@ function Incubation() {
       >
         <div className="label">Mentoring MAXY · Rancangan program</div>
         <h2 id="mentor-title">
-          Bawa masalah bisnismu.
+          Kamu memimpin usaha.
           <br />
-          <em>Bahas bersama mentor.</em>
+          <em>Siapa yang mendukungmu?</em>
         </h2>
         <p>
-          AI bisa membantumu menghitung biaya dan merangkum masukan. Bersama
-          mentor MAXY, kamu memeriksa asumsi di balik angka itu dan menentukan
-          apa yang perlu dicoba minggu ini.
+          Sebagai founder, kamu memegang keputusan akhir. Pilih satu peran untuk
+          melihat bagaimana mentor MAXY, teknologi, mitra, pelanggan, dan
+          keluarga bisa membantumu.
         </p>
-        <div className="mentorLab">
+        <FounderMap digital={digital} />
+        <div className="mentorLab" id="sesi-mentor">
           <div className="mentorStory">
             <Pic src="people2" alt="Ilustrasi diskusi tentang catatan usaha" />
             <div>
@@ -540,6 +542,7 @@ function Incubation() {
             </div>
           ))}
         </div>
+        <FounderProfiles />
         <p className="mentorNotice">
           Contoh kasus ini untuk latihan. Jadwal, mentor, dan format
           pendampingan belum ditetapkan.
