@@ -4331,7 +4331,7 @@ button.fileItem svg:last-child {
 @media (min-width: 941px) {
   .mapField {
     justify-self: center;
-    max-width: clamp(620px, calc(150vh - 400px), 800px);
+    max-width: clamp(560px, calc(125svh - 325px), 800px);
   }
   .net {
     padding-block: 24px 36px;
@@ -4340,7 +4340,7 @@ button.fileItem svg:last-child {
     margin-bottom: 17px;
   }
   .divPanel {
-    min-height: 486px;
+    min-height: 490px;
   }
   .workGroup {
     padding-block: 8px;
@@ -4357,6 +4357,12 @@ button.fileItem svg:last-child {
   .mapBar {
     padding-top: 10px;
   }
+}
+@media (min-width: 941px) and (max-height: 800px) {
+  .net { padding-top: 14px; }
+  .teamHeading { margin-bottom: 12px; }
+  .divPanel { padding: 18px 20px; }
+  .workGroup { padding-block: 6px; }
 }
 @media (max-width: 1080px) and (min-width: 941px) {
   .teamHeading .opTitle h2 {
