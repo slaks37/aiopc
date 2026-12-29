@@ -1,0 +1,226 @@
+{
+  "questions": [
+    {
+      "title": "Apa kondisimu saat ini?",
+      "options": [
+        "Sedang mencari pekerjaan",
+        "Mahasiswa",
+        "Fresh graduate",
+        "Karyawan atau profesional",
+        "Freelancer",
+        "Sudah memiliki bisnis",
+        "Sedang mempersiapkan bisnis",
+        "Lainnya"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Apa tujuan utamamu saat ini?",
+      "options": [
+        "Mendapatkan penghasilan pertama",
+        "Mendapatkan penghasilan tambahan",
+        "Membangun perusahaan sendiri",
+        "Mengembangkan bisnis yang sudah ada",
+        "Mengubah keahlian menjadi produk",
+        "Menemukan peluang karier baru"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Kemampuan apa yang paling menggambarkan dirimu?",
+      "options": [
+        "Berkomunikasi dan menjual",
+        "Membuat konten dan desain",
+        "Teknologi dan komputer",
+        "Analisis dan problem solving",
+        "Mengelola aktivitas operasional",
+        "Mengajar dan menjelaskan sesuatu",
+        "Membangun relasi",
+        "Memahami produk tertentu",
+        "Belum mengetahui kemampuan utamaku"
+      ],
+      "max": 3
+    },
+    {
+      "title": "Aktivitas bisnis mana yang paling menarik bagimu?",
+      "options": [
+        "Menjual produk fisik",
+        "Mengembangkan brand sendiri",
+        "Mengembangkan aplikasi atau produk digital",
+        "Membantu perusahaan menyelesaikan masalah",
+        "Mengembangkan bisnis melalui komunitas",
+        "Belum tahu dan membutuhkan rekomendasi"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Apakah kamu sudah memiliki produk atau ide bisnis?",
+      "options": [
+        "Belum memiliki keduanya",
+        "Memiliki ide tetapi belum memiliki produk",
+        "Memiliki akses supplier",
+        "Sudah memiliki produk fisik",
+        "Sudah memiliki produk digital",
+        "Sudah menjalankan bisnis jasa"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Industri apa yang paling menarik bagimu?",
+      "options": [
+        "Food & Beverage",
+        "Automotive",
+        "Fashion & Beauty",
+        "Retail & Consumer Goods",
+        "Technology & Digital",
+        "Education",
+        "Manufacturing",
+        "Creative Industry",
+        "Home Living",
+        "Agriculture",
+        "Professional Services",
+        "Terbuka untuk berbagai industri"
+      ],
+      "max": 12
+    },
+    {
+      "title": "Seberapa sering kamu menggunakan AI?",
+      "options": [
+        "Belum pernah",
+        "Sesekali untuk bertanya",
+        "Rutin untuk pekerjaan sehari-hari",
+        "Sudah menggunakan AI untuk bisnis",
+        "Sudah membuat AI Agent atau aplikasi menggunakan AI"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Perangkat apa yang bisa kamu gunakan?",
+      "options": [
+        "Smartphone saja",
+        "Laptop atau komputer",
+        "Smartphone dan laptop",
+        "Memerlukan akses perangkat tambahan"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Berapa waktu yang bisa kamu alokasikan untuk membangun bisnis?",
+      "options": [
+        "Kurang dari 1 jam per hari",
+        "1–2 jam per hari",
+        "3–4 jam per hari",
+        "Lebih dari 4 jam per hari",
+        "Full-time"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Berapa modal yang tersedia untuk memulai?",
+      "options": [
+        "Belum memiliki modal",
+        "Di bawah Rp500.000",
+        "Rp500.000–Rp2.000.000",
+        "Rp2.000.000–Rp5.000.000",
+        "Di atas Rp5.000.000",
+        "Sudah memiliki modal operasional",
+        "Belum ingin menjawab"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Apakah kamu memiliki akses ke calon pelanggan?",
+      "options": [
+        "Belum memiliki jaringan",
+        "Teman, keluarga, atau komunitas",
+        "Memiliki jaringan UMKM",
+        "Memiliki jaringan profesional",
+        "Memiliki jaringan perusahaan",
+        "Sudah memiliki pelanggan"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Bagaimana kamu ingin menjalankan penjualan?",
+      "options": [
+        "Menjual melalui media sosial",
+        "Menjual melalui marketplace",
+        "Melakukan penjualan langsung",
+        "Menawarkan solusi kepada perusahaan",
+        "Membangun produk yang dapat dibeli secara online",
+        "Ingin mempelajari semuanya terlebih dahulu"
+      ],
+      "max": 1
+    },
+    {
+      "title": "Apa hambatan terbesarmu untuk memulai?",
+      "options": [
+        "Belum memiliki produk",
+        "Tidak memiliki modal",
+        "Belum memahami AI",
+        "Tidak mengetahui cara menjual",
+        "Tidak memiliki pelanggan",
+        "Tidak memiliki pengalaman",
+        "Tidak percaya diri",
+        "Tidak memiliki cukup waktu",
+        "Tidak memiliki akses teknologi",
+        "Takut mengalami kerugian"
+      ],
+      "max": 3
+    },
+    {
+      "title": "Apa yang ingin kamu capai dalam 90 hari ke depan?",
+      "options": [
+        "Menemukan bisnis yang cocok",
+        "Memiliki produk yang dapat ditawarkan",
+        "Mendapatkan pelanggan pertama",
+        "Mendapatkan transaksi pertama",
+        "Membangun pendapatan berulang",
+        "Meningkatkan penjualan bisnis yang sudah ada"
+      ],
+      "max": 1
+    }
+  ],
+  "faq": [
+    {
+      "title": "Apakah saya harus memiliki bisnis?",
+      "body": "Tidak. Kamu dapat memulai dengan menemukan peluang bisnis yang sesuai dengan kemampuan dan kondisi saat ini."
+    },
+    {
+      "title": "Bagaimana jika saya sedang menganggur?",
+      "body": "Program ini dirancang untuk membantu individu mengembangkan kemampuan dan menciptakan peluang penghasilan secara mandiri."
+    },
+    {
+      "title": "Apakah saya harus memiliki modal besar?",
+      "body": "Tidak semua model bisnis membutuhkan persediaan barang atau modal awal yang besar. Kamu akan mempelajari berbagai pilihan berdasarkan sumber daya yang tersedia."
+    },
+    {
+      "title": "Apakah saya harus memiliki produk?",
+      "body": "Tidak. Kamu dapat mengeksplorasi peluang produk mitra yang tersedia atau mengembangkan produk sendiri."
+    },
+    {
+      "title": "Apakah saya harus bisa coding?",
+      "body": "Tidak untuk memulai. Track digital menggunakan pendekatan pengembangan produk berbantuan AI dengan pembelajaran bertahap."
+    },
+    {
+      "title": "Apakah bisa menggunakan smartphone?",
+      "body": "Sebagian aktivitas dapat dilakukan menggunakan smartphone. Pengembangan produk digital tertentu membutuhkan laptop atau komputer."
+    },
+    {
+      "title": "Apakah saya harus berlangganan banyak AI tools?",
+      "body": "Tidak. Penggunaan teknologi disesuaikan dengan kebutuhan bisnis, perangkat, dan akses peserta."
+    },
+    {
+      "title": "Apakah saya dijamin mendapatkan penghasilan?",
+      "body": "Tidak ada jaminan penghasilan. Hasil bisnis dipengaruhi oleh permintaan pasar, kualitas produk, strategi, dan pelaksanaan peserta."
+    },
+    {
+      "title": "Apakah saya bisa mengambil kedua track?",
+      "body": "Kamu disarankan memilih satu track utama terlebih dahulu agar dapat fokus pada pengembangan bisnis."
+    },
+    {
+      "title": "Apakah ada pendampingan setelah kelas?",
+      "body": "MAXY merancang program pengembangan bisnis lanjutan sesuai paket dan ketersediaan program."
+    }
+  ]
+}

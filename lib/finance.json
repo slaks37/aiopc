@@ -1,0 +1,1061 @@
+{
+  "Kopi lokal prapesan": {
+    "price": 65000,
+    "volume": 900,
+    "cost": 55000,
+    "fixed": 1500000,
+    "batch": 225,
+    "setup": 250000,
+    "unit": "kantong",
+    "sources": [
+      "coffee",
+      "pouch",
+      "kopi"
+    ],
+    "note": "45 kantor memesan rata-rata 20 kantong per bulan. Kopi robusta Rp47.500, kemasan Rp5.000, label dan penggilingan Rp2.500 per kantong."
+  },
+  "Busi motor CPR9EA-9": {
+    "price": 23000,
+    "volume": 3200,
+    "cost": 20000,
+    "fixed": 1500000,
+    "batch": 800,
+    "setup": 100000,
+    "unit": "buah",
+    "sources": [
+      "busi",
+      "busi2"
+    ],
+    "note": "64 bengkel memesan 50 busi per bulan. Harga beli Rp18.500 ditambah Rp1.500 untuk pengadaan dan kemasan."
+  },
+  "Desain logo UMKM": {
+    "price": 300000,
+    "volume": 32,
+    "cost": 30000,
+    "fixed": 600000,
+    "batch": 8,
+    "setup": 150000,
+    "unit": "proyek",
+    "sources": [
+      "d2",
+      "d1"
+    ],
+    "note": "Delapan proyek per minggu selama empat minggu, masing-masing satu konsep. Sisihkan Rp30.000 per proyek untuk aset berlisensi dan pratinjau cetak."
+  },
+  "Tas kanvas custom": {
+    "price": 45000,
+    "volume": 1000,
+    "cost": 35000,
+    "fixed": 2000000,
+    "batch": 250,
+    "setup": 100000,
+    "unit": "tas",
+    "sources": [
+      "tas"
+    ],
+    "note": "10 pesanan acara masing-masing 100 tas, termasuk sablon satu warna."
+  },
+  "Kebutuhan rumah tangga": {
+    "price": 4000,
+    "volume": 2400,
+    "cost": 0,
+    "fixed": 1200000,
+    "batch": 0,
+    "setup": 120000,
+    "unit": "transaksi",
+    "sources": [
+      "aff"
+    ],
+    "note": "Komisi 4% dari belanja Rp100.000 untuk setiap transaksi yang disetujui."
+  },
+  "Pasokan suku cadang": {
+    "price": 795000,
+    "volume": 100,
+    "cost": 700000,
+    "fixed": 1700000,
+    "batch": 25,
+    "setup": 200000,
+    "unit": "set",
+    "sources": [
+      "bearing"
+    ],
+    "note": "Satu set berisi 10 bearing. Cek ulang harga grosir per tipe."
+  },
+  "Koleksi kaus lokal": {
+    "price": 110000,
+    "volume": 400,
+    "cost": 85000,
+    "fixed": 1600000,
+    "batch": 100,
+    "setup": 150000,
+    "unit": "kaus",
+    "sources": [
+      "kaos"
+    ],
+    "note": "10 komunitas memesan 40 kaus per komunitas dengan satu desain."
+  },
+  "Katalog dekorasi": {
+    "price": 8000,
+    "volume": 1200,
+    "cost": 0,
+    "fixed": 1400000,
+    "batch": 0,
+    "setup": 150000,
+    "unit": "transaksi",
+    "sources": [
+      "aff",
+      "pot"
+    ],
+    "note": "Komisi 4% dari keranjang dekorasi Rp200.000."
+  },
+  "Aplikasi antrean bengkel": {
+    "price": 2000000,
+    "volume": 6,
+    "cost": 350000,
+    "fixed": 1600000,
+    "batch": 2,
+    "setup": 600000,
+    "unit": "proyek",
+    "sources": [
+      "web"
+    ],
+    "note": "Gunakan satu templat situs dengan jadwal servis yang disesuaikan untuk tiap bengkel, tanpa integrasi pembayaran."
+  },
+  "Asisten katalog AI": {
+    "price": 450000,
+    "volume": 25,
+    "cost": 95000,
+    "fixed": 1000000,
+    "batch": 5,
+    "setup": 300000,
+    "unit": "klien",
+    "sources": [
+      "bot"
+    ],
+    "note": "Satu katalog per klien dengan kuota pemakaian bulanan."
+  },
+  "Kartu kosakata digital": {
+    "price": 25000,
+    "volume": 400,
+    "cost": 2500,
+    "fixed": 1250000,
+    "batch": 40,
+    "setup": 100000,
+    "unit": "paket",
+    "sources": [
+      "soal"
+    ],
+    "note": "Satu unduhan berisi 30 kartu yang dapat dicetak."
+  },
+  "Micro SaaS pengingat stok": {
+    "price": 59000,
+    "volume": 180,
+    "cost": 5000,
+    "fixed": 1600000,
+    "batch": 45,
+    "setup": 600000,
+    "unit": "akun",
+    "sources": [
+      "app"
+    ],
+    "note": "Penagihan per akun aktif untuk fitur pengingat stok."
+  },
+  "Laporan kinerja bengkel": {
+    "price": 250000,
+    "volume": 40,
+    "cost": 30000,
+    "fixed": 900000,
+    "batch": 10,
+    "setup": 100000,
+    "unit": "laporan",
+    "sources": [
+      "excel"
+    ],
+    "note": "Dua laporan per hari kerja menggunakan format dasbor yang sama."
+  },
+  "Lisensi templat konten": {
+    "price": 65000,
+    "volume": 160,
+    "cost": 6000,
+    "fixed": 900000,
+    "batch": 20,
+    "setup": 150000,
+    "unit": "lisensi",
+    "sources": [
+      "tpl"
+    ],
+    "note": "Satu lisensi untuk lima templat yang sama."
+  },
+  "Kopi kantor bulanan": {
+    "price": 520000,
+    "volume": 120,
+    "cost": 440000,
+    "fixed": 1600000,
+    "batch": 30,
+    "setup": 200000,
+    "unit": "kantor",
+    "sources": [
+      "kopi",
+      "coffee"
+    ],
+    "note": "Delapan kantong 250 g per kantor. Pembelian pertama 60 kg untuk 30 kantor."
+  },
+  "Paket cicip kopi": {
+    "price": 35000,
+    "volume": 1000,
+    "cost": 26000,
+    "fixed": 1400000,
+    "batch": 250,
+    "setup": 150000,
+    "unit": "paket",
+    "sources": [
+      "coffee",
+      "pouch"
+    ],
+    "note": "Dua sampel 50 g beserta kemasan per paket."
+  },
+  "Katalog aksesori motor": {
+    "price": 6000,
+    "volume": 1600,
+    "cost": 0,
+    "fixed": 1100000,
+    "batch": 0,
+    "setup": 100000,
+    "unit": "transaksi",
+    "sources": [
+      "aff"
+    ],
+    "note": "Komisi 4% dari transaksi aksesori Rp150.000."
+  },
+  "Stok filter bengkel": {
+    "price": 59000,
+    "volume": 960,
+    "cost": 49000,
+    "fixed": 1500000,
+    "batch": 240,
+    "setup": 120000,
+    "unit": "unit",
+    "sources": [
+      "motor"
+    ],
+    "note": "24 bengkel menjual 40 filter per bulan. Sepakati tanggal pembayaran sebelum menitipkan stok."
+  },
+  "Grosir suku cadang motor": {
+    "price": 420000,
+    "volume": 250,
+    "cost": 380000,
+    "fixed": 2100000,
+    "batch": 50,
+    "setup": 150000,
+    "unit": "pesanan",
+    "sources": [
+      "busi",
+      "busi2"
+    ],
+    "note": "Satu pesanan berisi 20 busi dengan harga grosir."
+  },
+  "Kopi merek kedai": {
+    "price": 65000,
+    "volume": 1000,
+    "cost": 56000,
+    "fixed": 1300000,
+    "batch": 250,
+    "setup": 400000,
+    "unit": "kantong",
+    "sources": [
+      "kopi",
+      "coffee",
+      "pouch"
+    ],
+    "note": "20 kedai masing-masing memesan 50 kantong berlabel merek."
+  },
+  "Paket belajar kelompok": {
+    "price": 60000,
+    "volume": 800,
+    "cost": 47500,
+    "fixed": 1700000,
+    "batch": 200,
+    "setup": 100000,
+    "unit": "modul",
+    "sources": [
+      "buku"
+    ],
+    "note": "20 kelompok memesan 40 modul cetak berizin per kelompok."
+  },
+  "Rekap kehadiran siswa": {
+    "price": 250000,
+    "volume": 40,
+    "cost": 25000,
+    "fixed": 950000,
+    "batch": 10,
+    "setup": 100000,
+    "unit": "klien",
+    "sources": [
+      "excel"
+    ],
+    "note": "Empat rekap per kelompok dalam sebulan."
+  },
+  "Studio infografik sekolah": {
+    "price": 500000,
+    "volume": 20,
+    "cost": 50000,
+    "fixed": 1250000,
+    "batch": 5,
+    "setup": 200000,
+    "unit": "sekolah",
+    "sources": [
+      "tpl"
+    ],
+    "note": "Empat infografik per sekolah setiap bulan."
+  },
+  "Evaluasi belajar bulanan": {
+    "price": 200000,
+    "volume": 50,
+    "cost": 20000,
+    "fixed": 1350000,
+    "batch": 10,
+    "setup": 100000,
+    "unit": "kelas",
+    "sources": [
+      "excel",
+      "soal"
+    ],
+    "note": "Rekap dan usulan latihan per kelas berdasarkan format yang sama."
+  },
+  "Bank latihan interaktif": {
+    "price": 160000,
+    "volume": 60,
+    "cost": 15000,
+    "fixed": 1000000,
+    "batch": 10,
+    "setup": 120000,
+    "unit": "lisensi",
+    "sources": [
+      "soal"
+    ],
+    "note": "Empat set lembar soal per lisensi."
+  },
+  "Klub belajar digital": {
+    "price": 30000,
+    "volume": 350,
+    "cost": 3000,
+    "fixed": 1400000,
+    "batch": 50,
+    "setup": 100000,
+    "unit": "anggota",
+    "sources": [
+      "soal"
+    ],
+    "note": "Anggota berbayar mengikuti latihan kelompok mingguan."
+  },
+  "Portal penerimaan siswa": {
+    "price": 2000000,
+    "volume": 6,
+    "cost": 400000,
+    "fixed": 1500000,
+    "batch": 2,
+    "setup": 450000,
+    "unit": "situs",
+    "sources": [
+      "web"
+    ],
+    "note": "Setiap sekolah menerima satu portal berbasis templat dengan formulir pendaftaran."
+  },
+  "Audit stok toko": {
+    "price": 400000,
+    "volume": 25,
+    "cost": 50000,
+    "fixed": 1250000,
+    "batch": 5,
+    "setup": 120000,
+    "unit": "sesi",
+    "sources": [
+      "excel",
+      "riset"
+    ],
+    "note": "Satu sesi per hari selama 25 hari, termasuk ringkasan temuan."
+  },
+  "Toko digital sesuai pesanan": {
+    "price": 1200000,
+    "volume": 10,
+    "cost": 250000,
+    "fixed": 1450000,
+    "batch": 3,
+    "setup": 250000,
+    "unit": "proyek",
+    "sources": [
+      "web"
+    ],
+    "note": "Katalog berbasis templat dengan pemesanan lewat WhatsApp."
+  },
+  "Sistem reservasi servis": {
+    "price": 99000,
+    "volume": 110,
+    "cost": 12000,
+    "fixed": 1700000,
+    "batch": 25,
+    "setup": 750000,
+    "unit": "cabang",
+    "sources": [
+      "app"
+    ],
+    "note": "Satu langganan kalender untuk setiap cabang aktif."
+  },
+  "Produksi konten merek": {
+    "price": 750000,
+    "volume": 15,
+    "cost": 120000,
+    "fixed": 1750000,
+    "batch": 3,
+    "setup": 250000,
+    "unit": "klien",
+    "sources": [
+      "soc"
+    ],
+    "note": "12 konten per klien dengan aset dari klien. Siapkan jadwal produksi per kelompok."
+  },
+  "Implementasi asisten FAQ": {
+    "price": 1500000,
+    "volume": 8,
+    "cost": 300000,
+    "fixed": 1350000,
+    "batch": 2,
+    "setup": 350000,
+    "unit": "toko",
+    "sources": [
+      "bot"
+    ],
+    "note": "Satu pemasangan untuk satu kanal. Biaya penggunaan berikutnya ditagihkan terpisah."
+  },
+  "Kotak kudapan rapat": {
+    "price": 28000,
+    "volume": 1600,
+    "cost": 22000,
+    "fixed": 1700000,
+    "batch": 400,
+    "setup": 200000,
+    "unit": "kotak",
+    "sources": [
+      "snack"
+    ],
+    "note": "40 rapat masing-masing 40 kotak berisi tiga kudapan."
+  },
+  "Studio konten restoran": {
+    "price": 450000,
+    "volume": 24,
+    "cost": 85000,
+    "fixed": 1350000,
+    "batch": 6,
+    "setup": 200000,
+    "unit": "klien",
+    "sources": [
+      "soc"
+    ],
+    "note": "Delapan unggahan per restoran dari foto yang sudah tersedia."
+  },
+  "Sayur mingguan": {
+    "price": 60000,
+    "volume": 800,
+    "cost": 47000,
+    "fixed": 2200000,
+    "batch": 200,
+    "setup": 200000,
+    "unit": "paket",
+    "sources": [
+      "veg"
+    ],
+    "note": "200 pelanggan menerima empat pengiriman sayur setiap bulan."
+  },
+  "Agen reservasi vila": {
+    "price": 350000,
+    "volume": 36,
+    "cost": 90000,
+    "fixed": 1500000,
+    "batch": 9,
+    "setup": 350000,
+    "unit": "vila",
+    "sources": [
+      "bot",
+      "app"
+    ],
+    "note": "Satu kalender reservasi untuk setiap properti berlangganan."
+  },
+  "Lilin aromatik label pribadi": {
+    "price": 70000,
+    "volume": 400,
+    "cost": 47000,
+    "fixed": 1700000,
+    "batch": 100,
+    "setup": 200000,
+    "unit": "lilin",
+    "sources": [
+      "lilin"
+    ],
+    "note": "Empat produksi masing-masing 100 lilin dengan label khusus."
+  },
+  "Video produk vertikal": {
+    "price": 100000,
+    "volume": 110,
+    "cost": 15000,
+    "fixed": 1600000,
+    "batch": 25,
+    "setup": 250000,
+    "unit": "video",
+    "sources": [
+      "reel"
+    ],
+    "note": "Lima video per hari selama 22 hari. Gunakan format pendek dan bahan mentah dari klien."
+  },
+  "Seragam barista": {
+    "price": 125000,
+    "volume": 320,
+    "cost": 95000,
+    "fixed": 1800000,
+    "batch": 80,
+    "setup": 200000,
+    "unit": "buah",
+    "sources": [
+      "apron"
+    ],
+    "note": "20 kedai memesan 16 celemek termasuk bordir nama."
+  },
+  "Paket foto properti": {
+    "price": 250000,
+    "volume": 40,
+    "cost": 25000,
+    "fixed": 1100000,
+    "batch": 10,
+    "setup": 200000,
+    "unit": "proyek",
+    "sources": [
+      "foto"
+    ],
+    "note": "Dua properti per hari kerja menggunakan foto yang disediakan agen."
+  },
+  "Bibit kebun balkon": {
+    "price": 60000,
+    "volume": 550,
+    "cost": 43000,
+    "fixed": 1550000,
+    "batch": 125,
+    "setup": 120000,
+    "unit": "paket",
+    "sources": [
+      "bibit",
+      "pot"
+    ],
+    "note": "Pot kecil, media tanam, dan pilihan benih untuk pemula."
+  },
+  "Templat anggaran acara": {
+    "price": 49000,
+    "volume": 210,
+    "cost": 5000,
+    "fixed": 1100000,
+    "batch": 30,
+    "setup": 100000,
+    "unit": "lisensi",
+    "sources": [
+      "plan"
+    ],
+    "note": "Satu templat standar dijual berulang tanpa kustomisasi."
+  },
+  "Sambal khas daerah": {
+    "price": 40000,
+    "volume": 1200,
+    "cost": 32000,
+    "fixed": 1900000,
+    "batch": 300,
+    "setup": 125000,
+    "unit": "botol",
+    "sources": [
+      "sambal"
+    ],
+    "note": "30 toko menjual 40 botol per bulan. Biaya termasuk bagian toko."
+  },
+  "Riset kompetitor lokal": {
+    "price": 500000,
+    "volume": 22,
+    "cost": 75000,
+    "fixed": 1200000,
+    "batch": 5,
+    "setup": 150000,
+    "unit": "laporan",
+    "sources": [
+      "riset"
+    ],
+    "note": "Perbandingan lima pesaing lokal per laporan."
+  },
+  "Paket meja kerja": {
+    "price": 375000,
+    "volume": 160,
+    "cost": 315000,
+    "fixed": 1900000,
+    "batch": 40,
+    "setup": 150000,
+    "unit": "paket",
+    "sources": [
+      "desk"
+    ],
+    "note": "20 tim memesan delapan paket per tim. Harga bergantung pada tipe dudukan."
+  },
+  "Ringkasan rapat tim": {
+    "price": 400000,
+    "volume": 28,
+    "cost": 60000,
+    "fixed": 1600000,
+    "batch": 7,
+    "setup": 100000,
+    "unit": "tim",
+    "sources": [
+      "admin",
+      "audio"
+    ],
+    "note": "Empat transkrip dan ringkasan untuk setiap tim."
+  },
+  "Kado rumah baru": {
+    "price": 220000,
+    "volume": 180,
+    "cost": 165000,
+    "fixed": 1850000,
+    "batch": 45,
+    "setup": 200000,
+    "unit": "paket",
+    "sources": [
+      "pot"
+    ],
+    "note": "Dua aksesori keramik dan kotak hadiah."
+  },
+  "Undangan pernikahan digital": {
+    "price": 115000,
+    "volume": 90,
+    "cost": 15000,
+    "fixed": 1000000,
+    "batch": 20,
+    "setup": 200000,
+    "unit": "undangan",
+    "sources": [
+      "wed"
+    ],
+    "note": "Tiga undangan per hari berbasis templat siap pakai."
+  },
+  "Jersey klub lari": {
+    "price": 135000,
+    "volume": 400,
+    "cost": 110000,
+    "fixed": 1900000,
+    "batch": 100,
+    "setup": 150000,
+    "unit": "buah",
+    "sources": [
+      "jersey"
+    ],
+    "note": "20 tim memesan masing-masing 20 jersey bernama."
+  },
+  "Dasbor ulasan toko": {
+    "price": 250000,
+    "volume": 45,
+    "cost": 35000,
+    "fixed": 1400000,
+    "batch": 10,
+    "setup": 150000,
+    "unit": "toko",
+    "sources": [
+      "excel"
+    ],
+    "note": "Satu laporan per bulan dengan data dari toko."
+  },
+  "Sabun isi ulang": {
+    "price": 22000,
+    "volume": 2500,
+    "cost": 18000,
+    "fixed": 2100000,
+    "batch": 500,
+    "setup": 150000,
+    "unit": "liter",
+    "sources": [
+      "sabun"
+    ],
+    "note": "500 jeriken isi ulang berukuran lima liter, memakai wadah pelanggan."
+  },
+  "Katalog ekspor dwibahasa": {
+    "price": 650000,
+    "volume": 16,
+    "cost": 100000,
+    "fixed": 1300000,
+    "batch": 4,
+    "setup": 200000,
+    "unit": "proyek",
+    "sources": [
+      "trans",
+      "tpl"
+    ],
+    "note": "Terjemahan dan tata letak 20 halaman per katalog."
+  },
+  "Perlengkapan menginap": {
+    "price": 12000,
+    "volume": 4000,
+    "cost": 9500,
+    "fixed": 1900000,
+    "batch": 1000,
+    "setup": 120000,
+    "unit": "paket",
+    "sources": [
+      "hotel"
+    ],
+    "note": "20 penginapan memesan 200 set perlengkapan mandi per bulan."
+  },
+  "Asisten dokumen vendor": {
+    "price": 2500000,
+    "volume": 5,
+    "cost": 500000,
+    "fixed": 1750000,
+    "batch": 2,
+    "setup": 600000,
+    "unit": "proyek",
+    "sources": [
+      "bot"
+    ],
+    "note": "Satu pemasangan dengan indeks dokumen dan uji rujukan."
+  },
+  "Paket buku anak": {
+    "price": 75000,
+    "volume": 640,
+    "cost": 60000,
+    "fixed": 1850000,
+    "batch": 160,
+    "setup": 100000,
+    "unit": "paket",
+    "sources": [
+      "buku"
+    ],
+    "note": "Lima buku per paket dengan harga beli dari distributor."
+  },
+  "Penyuntingan siniar": {
+    "price": 250000,
+    "volume": 40,
+    "cost": 30000,
+    "fixed": 1350000,
+    "batch": 10,
+    "setup": 200000,
+    "unit": "episode",
+    "sources": [
+      "audio"
+    ],
+    "note": "Dua episode pendek per hari kerja dengan satu format penyuntingan."
+  },
+  "Kartu nama berdesain khusus": {
+    "price": 65000,
+    "volume": 360,
+    "cost": 40000,
+    "fixed": 1250000,
+    "batch": 90,
+    "setup": 100000,
+    "unit": "boks",
+    "sources": [
+      "cetak"
+    ],
+    "note": "Cetak satu boks dan tata letak nama dari templat."
+  },
+  "Dokumentasi SOP toko": {
+    "price": 750000,
+    "volume": 15,
+    "cost": 100000,
+    "fixed": 1800000,
+    "batch": 3,
+    "setup": 150000,
+    "unit": "proyek",
+    "sources": [
+      "sop"
+    ],
+    "note": "Observasi dan tiga prosedur singkat per toko."
+  },
+  "Kemasan kedai rumahan": {
+    "price": 300000,
+    "volume": 220,
+    "cost": 255000,
+    "fixed": 1750000,
+    "batch": 55,
+    "setup": 120000,
+    "unit": "paket",
+    "sources": [
+      "pouch",
+      "cetak"
+    ],
+    "note": "50 kantong berkatup dan stiker untuk tiap paket."
+  },
+  "Situs portofolio kreator": {
+    "price": 750000,
+    "volume": 16,
+    "cost": 150000,
+    "fixed": 1650000,
+    "batch": 4,
+    "setup": 250000,
+    "unit": "situs",
+    "sources": [
+      "web"
+    ],
+    "note": "Empat situs satu halaman per minggu dengan templat yang bisa dipakai ulang."
+  },
+  "Paket perjalanan ringan": {
+    "price": 55000,
+    "volume": 900,
+    "cost": 44000,
+    "fixed": 1800000,
+    "batch": 50,
+    "setup": 100000,
+    "unit": "paket",
+    "sources": [
+      "bag"
+    ],
+    "note": "Pesanan dikirim langsung oleh pemasok. Sisihkan dana untuk 50 paket yang belum dibayar pelanggan."
+  },
+  "Optimasi deskripsi produk": {
+    "price": 100000,
+    "volume": 100,
+    "cost": 10000,
+    "fixed": 1100000,
+    "batch": 20,
+    "setup": 100000,
+    "unit": "paket",
+    "sources": [
+      "desc"
+    ],
+    "note": "Sepuluh deskripsi per paket dengan data produk lengkap dari toko."
+  },
+  "Roti sarapan kantor": {
+    "price": 20000,
+    "volume": 2000,
+    "cost": 15000,
+    "fixed": 2000000,
+    "batch": 100,
+    "setup": 150000,
+    "unit": "porsi",
+    "sources": [
+      "snack"
+    ],
+    "note": "100 porsi per hari selama 20 hari pengiriman ke kantor."
+  },
+  "Pengingat tagihan studio": {
+    "price": 59000,
+    "volume": 190,
+    "cost": 8000,
+    "fixed": 1650000,
+    "batch": 40,
+    "setup": 400000,
+    "unit": "akun",
+    "sources": [
+      "app"
+    ],
+    "note": "Langganan per akun studio dengan pengingat otomatis."
+  },
+  "Peralatan seduh rumahan": {
+    "price": 8000,
+    "volume": 1200,
+    "cost": 0,
+    "fixed": 1500000,
+    "batch": 0,
+    "setup": 200000,
+    "unit": "transaksi",
+    "sources": [
+      "aff"
+    ],
+    "note": "Komisi 4% untuk transaksi alat seduh Rp200.000."
+  },
+  "Buletin pasar tani": {
+    "price": 25000,
+    "volume": 400,
+    "cost": 2000,
+    "fixed": 1250000,
+    "batch": 50,
+    "setup": 100000,
+    "unit": "pelanggan",
+    "sources": [
+      "admin"
+    ],
+    "note": "Empat edisi buletin per pelanggan setiap bulan. Uji kesediaan membayar lebih dahulu."
+  },
+  "Sewa dekorasi meja": {
+    "price": 400000,
+    "volume": 32,
+    "cost": 120000,
+    "fixed": 1300000,
+    "batch": 4,
+    "setup": 4500000,
+    "unit": "acara",
+    "sources": [
+      "pot"
+    ],
+    "note": "Delapan acara per minggu dengan beberapa set dekorasi yang dipakai ulang. Biaya acara mencakup angkut dan pembersihan."
+  },
+  "Subtitle video merek": {
+    "price": 50000,
+    "volume": 200,
+    "cost": 5000,
+    "fixed": 1200000,
+    "batch": 40,
+    "setup": 100000,
+    "unit": "video",
+    "sources": [
+      "sub"
+    ],
+    "note": "Sepuluh video per hari kerja, masing-masing sekitar 10 menit. Perhitungkan waktu pemeriksaan teks."
+  },
+  "Baju bayi preloved": {
+    "price": 12000,
+    "volume": 1050,
+    "cost": 3000,
+    "fixed": 1600000,
+    "batch": 225,
+    "setup": 75000,
+    "unit": "potong",
+    "sources": [
+      "kaos"
+    ],
+    "note": "Asumsi bagi hasil 20% dari harga Rp60.000. Konfirmasi persentase dengan pemilik."
+  },
+  "Administrasi komunitas": {
+    "price": 600000,
+    "volume": 16,
+    "cost": 50000,
+    "fixed": 1150000,
+    "batch": 4,
+    "setup": 100000,
+    "unit": "komunitas",
+    "sources": [
+      "admin"
+    ],
+    "note": "Rekap mingguan pada tiap komunitas dengan batas jumlah anggota."
+  },
+  "Perawatan sepatu": {
+    "price": 40000,
+    "volume": 900,
+    "cost": 29000,
+    "fixed": 1800000,
+    "batch": 225,
+    "setup": 125000,
+    "unit": "paket",
+    "sources": [
+      "shoe"
+    ],
+    "note": "30 toko menjual masing-masing 30 set pembersih dan sikat."
+  },
+  "Jadwal lapangan olahraga": {
+    "price": 110000,
+    "volume": 100,
+    "cost": 15000,
+    "fixed": 1700000,
+    "batch": 25,
+    "setup": 500000,
+    "unit": "lokasi",
+    "sources": [
+      "app"
+    ],
+    "note": "Satu langganan kalender dan laporan untuk tiap lokasi."
+  },
+  "Stiker kemasan makanan": {
+    "price": 22000,
+    "volume": 1400,
+    "cost": 15000,
+    "fixed": 1650000,
+    "batch": 350,
+    "setup": 120000,
+    "unit": "lembar",
+    "sources": [
+      "cetak"
+    ],
+    "note": "70 pesanan masing-masing 20 lembar, termasuk penataan desain."
+  },
+  "Pot keramik lokal": {
+    "price": 87500,
+    "volume": 560,
+    "cost": 70000,
+    "fixed": 1800000,
+    "batch": 140,
+    "setup": 100000,
+    "unit": "pot",
+    "sources": [
+      "pot"
+    ],
+    "note": "14 toko masing-masing menjual 40 pot. Biaya termasuk komisi toko."
+  },
+  "Paket benih sayur": {
+    "price": 39000,
+    "volume": 1000,
+    "cost": 29000,
+    "fixed": 1700000,
+    "batch": 250,
+    "setup": 100000,
+    "unit": "paket",
+    "sources": [
+      "bibit"
+    ],
+    "note": "50 toko memesan masing-masing 20 paket aneka benih."
+  },
+  "Peta kursi acara": {
+    "price": 350000,
+    "volume": 30,
+    "cost": 30000,
+    "fixed": 1500000,
+    "batch": 5,
+    "setup": 100000,
+    "unit": "acara",
+    "sources": [
+      "tpl",
+      "excel"
+    ],
+    "note": "Satu denah dan rekap tamu per acara dari daftar panitia."
+  },
+  "Paket pindahan kos": {
+    "price": 135000,
+    "volume": 400,
+    "cost": 110000,
+    "fixed": 1750000,
+    "batch": 100,
+    "setup": 150000,
+    "unit": "paket",
+    "sources": [
+      "bersih"
+    ],
+    "note": "Peralatan bersih-bersih dan kotak penyimpanan sederhana."
+  },
+  "Paket audio kreator": {
+    "price": 10000,
+    "volume": 960,
+    "cost": 0,
+    "fixed": 1250000,
+    "batch": 0,
+    "setup": 250000,
+    "unit": "transaksi",
+    "sources": [
+      "aff"
+    ],
+    "note": "Komisi 4% dari belanja Rp250.000, cek batas komisi setiap program."
+  },
+  "Hampers akhir tahun": {
+    "price": 225000,
+    "volume": 200,
+    "cost": 175000,
+    "fixed": 2200000,
+    "batch": 50,
+    "setup": 250000,
+    "unit": "kotak",
+    "sources": [
+      "hamp",
+      "kopi"
+    ],
+    "note": "20 pesanan masing-masing sepuluh kotak kue dan kopi pada bulan ramai. Permintaan musiman."
+  },
+  "Agen tindak lanjut penjualan": {
+    "price": 1500000,
+    "volume": 8,
+    "cost": 350000,
+    "fixed": 1450000,
+    "batch": 2,
+    "setup": 400000,
+    "unit": "proyek",
+    "sources": [
+      "bot"
+    ],
+    "note": "Satu kanal dengan draf balasan yang disetujui pemilik toko."
+  }
+}

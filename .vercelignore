@@ -1,0 +1,6 @@
+.local
+.env*
+evidence
+.next
+node_modules
+*.tsbuildinfo

@@ -1,0 +1,16 @@
+create schema if not exists opc;
+create table if not exists opc.admin_roles(role text primary key);
+insert into opc.admin_roles values ('super'),('product'),('marketing'),('partnership'),('academic'),('analyst') on conflict do nothing;
+create table if not exists opc.users(id uuid primary key default gen_random_uuid(),email text unique not null,password_hash text not null,role text references opc.admin_roles not null);
+create table if not exists opc.sessions(token text primary key,operator uuid references opc.users on delete cascade,expires timestamptz not null);
+create table if not exists opc.collections(name text primary key,live jsonb not null,draft jsonb,revision int not null default 1,updated timestamptz default now());
+create table if not exists opc.audit_logs(id bigint generated always as identity primary key,actor uuid references opc.users,action text not null,section text,prior jsonb,created timestamptz default now());
+create table if not exists opc.media_assets(id uuid primary key default gen_random_uuid(),image bytea not null,actor uuid references opc.users,created timestamptz default now());
+create table if not exists opc.assessment_results(id uuid primary key,version integer not null,path text not null,profile text not null,created timestamptz default now(),status text default 'baru');
+create table if not exists opc.registration_leads(id uuid primary key default gen_random_uuid(),email text not null,kind text not null,payload jsonb not null,result_id uuid references opc.assessment_results,created timestamptz default now(),status text default 'baru',unique(email,kind));
+create table if not exists opc.partnership_inquiries(id uuid primary key default gen_random_uuid(),email text not null,kind text not null,payload jsonb not null,created timestamptz default now(),status text default 'baru',unique(email,kind));
+create table if not exists opc.lead_consents(id uuid primary key,privacy_version text not null,marketing boolean not null,created timestamptz default now());
+create table if not exists opc.analytics_events(id bigint generated always as identity primary key,event text not null,path text not null,utm jsonb,created timestamptz default now(),status text default 'baru');
+create table if not exists opc.limits(key text primary key,n integer default 1,expires timestamptz not null);
+create index if not exists event_time on opc.analytics_events(created);
+create index if not exists audit_section on opc.audit_logs(section,created);
