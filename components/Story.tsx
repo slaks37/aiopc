@@ -498,7 +498,12 @@ function Incubation() {
         <FounderMap digital={digital} />
         <div className="mentorLab" id="sesi-mentor">
           <div className="mentorStory">
-            <Pic src="people2" alt="Ilustrasi diskusi tentang catatan usaha" />
+            <img
+              className="picture"
+              src="/mentoring/discussion.jpeg"
+              alt="Dua orang meninjau produk bersama"
+              loading="lazy"
+            />
             <div>
               <small>Contoh pertanyaan peserta</small>
               <blockquote>“{sample.issue}”</blockquote>

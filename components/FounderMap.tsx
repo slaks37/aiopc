@@ -1,19 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowDown,
-  Handshake,
-  Heart,
-  MessagesSquare,
-  Sparkles,
-  UsersRound,
-} from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 const support = [
   {
     name: "Mentor MAXY",
-    icon: MessagesSquare,
+    icon: "mentor",
     x: 16,
     y: 34,
     help: "Mentor berbagi pengalaman, menguji asumsi harga dan biaya, serta membantu mengenali peluang kerja sama di industri.",
@@ -24,7 +17,7 @@ const support = [
   },
   {
     name: "AI & Teknologi",
-    icon: Sparkles,
+    icon: "technology",
     x: 50,
     y: 13,
     help: "AI membantu membandingkan pilihan. Periksa kembali hasilnya dengan catatan usahamu.",
@@ -35,7 +28,7 @@ const support = [
   },
   {
     name: "Mitra bisnis",
-    icon: Handshake,
+    icon: "partner",
     x: 84,
     y: 34,
     help: "Mitra bisa membuka akses ke pasokan, keahlian, atau calon pembeli. Kamu menyepakati batas kerja samanya.",
@@ -46,7 +39,7 @@ const support = [
   },
   {
     name: "Pelanggan",
-    icon: UsersRound,
+    icon: "customer",
     x: 79,
     y: 83,
     help: "Pelanggan memberi tahu apa yang mereka butuhkan. Pesanan dan pemakaian nyata membantu menguji jawaban itu.",
@@ -57,7 +50,7 @@ const support = [
   },
   {
     name: "Keluarga",
-    icon: Heart,
+    icon: "family",
     x: 21,
     y: 83,
     help: "Dukungan keluarga bisa dimulai dari kesepakatan tentang waktu, ruang kerja, dan batas modal.",
@@ -101,7 +94,7 @@ export function FounderMap({ digital }: { digital: boolean }) {
         </svg>
         <div className="founderPortrait">
           <img
-            src="/art/person-sm.webp"
+            src="/mentoring/founder.png"
             width="320"
             height="320"
             alt=""
@@ -109,14 +102,14 @@ export function FounderMap({ digital }: { digital: boolean }) {
           />
           <b>Kamu · Founder</b>
         </div>
-        {support.map(({ name, icon: Icon, x, y }, i) => (
+        {support.map(({ name, icon, x, y }, i) => (
           <button
             key={name}
             style={{ left: x + "%", top: y + "%" }}
             aria-pressed={selected === i}
             onClick={() => setSelected(i)}
           >
-            <Icon aria-hidden="true" />
+            <img src={`/mentoring/${icon}.png`} alt="" />
             {name}
           </button>
         ))}
@@ -141,6 +134,7 @@ const stages = [
   {
     when: "Selama 32 jam pelatihan",
     who: "Trainer MAXY",
+    icon: "trainer",
     task: "Susun penawaran pertama",
     body: "Trainer mendampingimu saat praktik dengan usaha sendiri. Kalian menentukan calon pembeli, menghitung biaya, lalu berlatih menyampaikan harga.",
     coffee:
@@ -152,6 +146,7 @@ const stages = [
   {
     when: "90 hari pertama",
     who: "Mentor praktisi industri",
+    icon: "industry",
     task: "Uji respons pasar",
     body: "Bawa catatan penjualan ke klinik bisnis. Praktisi membantumu menilai respons pelanggan, membahas negosiasi, dan memeriksa margin. Mitra industri juga bisa mengusulkan mentor.",
     coffee:
@@ -163,6 +158,7 @@ const stages = [
   {
     when: "Setelah program",
     who: "Founder alumni",
+    icon: "alumni",
     task: "Bangun jaringan usaha",
     body: "Alumni berbagi pengalaman mencari pelanggan dan membantu mengenalkanmu kepada calon mitra yang sesuai. Kamu juga bisa berbagi pengalaman dengan angkatan berikutnya.",
     coffee:
@@ -189,13 +185,15 @@ export function MentorJourney({
         role="group"
         aria-label="Tahap pendampingan"
       >
-        {stages.map(({ when, who }, i) => (
+        {stages.map(({ when, who, icon }, i) => (
           <button
             key={when}
             aria-pressed={index === i}
             onClick={() => choose(i)}
           >
-            <span>0{i + 1}</span>
+            <span>
+              <img src={`/mentoring/${icon}.png`} alt="" width="30" height="30" />
+            </span>
             <div>
               <small>{when}</small>
               <strong>{who}</strong>
@@ -241,28 +239,36 @@ export function FounderProfiles() {
       <dl>
         {[
           [
+            "professional.jpeg",
             "Profesional yang beralih karier",
             "Ubah pengalaman kerja menjadi paket konsultasi pertama.",
           ],
           [
+            "founder.png",
             "Gen Z dengan keterampilan digital dan modal terbatas",
             "Tentukan harga yang menutup biaya dan uji minat pembeli lewat prapesan.",
           ],
           [
+            "discussion.jpeg",
             "Pemilik usaha keluarga",
             "Uji satu produk baru atau coba kanal penjualan lain untuk menambah penghasilan keluarga.",
           ],
           [
+            "specialist.jpeg",
             "Spesialis, kreator, dan pekerja lepas",
             "Tentukan harga jasa, batas revisi, dan ruang lingkup proyek.",
           ],
           [
+            "desk.png",
             "Orang yang membutuhkan jam kerja fleksibel",
             "Sesuaikan target penjualan dan waktu layanan dengan rutinitas harian.",
           ],
-        ].map(([name, example]) => (
+        ].map(([image, name, example]) => (
           <div key={name}>
-            <dt>{name}</dt>
+            <dt>
+              <img src={`/mentoring/${image}`} alt="" loading="lazy" width="64" height="64" />
+              {name}
+            </dt>
             <dd>{example}</dd>
           </div>
         ))}

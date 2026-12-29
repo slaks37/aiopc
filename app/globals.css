@@ -4571,40 +4571,34 @@ button.fileItem svg:last-child {
 .founderPortrait img {width:100%;height:100%;object-fit:contain;border-radius:50%}
 .founderPortrait b {position:absolute;bottom:-3%;color:white;background:#1c1923;padding:.54em .95em;font-size:clamp(10px,2.3cqw,17px);border-radius:30px;white-space:nowrap}
 .founderMap button {width:26%;gap:1.2cqw;min-height:clamp(50px,9cqw,68px);padding:6px;border-radius:16px;background:white;border:1px solid #f0d2bd;box-shadow:0 5px 14px #9636000c;font-size:clamp(12px,2.15cqw,17px);font-weight:800;line-height:1.2}
-.founderMap button svg {width:3.6cqw;height:3.6cqw;color:var(--red);flex:none}
+.founderMap button img {width:3.6cqw;height:3.6cqw;color:var(--red);flex:none}
 .founderMap button:hover {border-color:var(--red)}
 .founderMap button[aria-pressed=true] {background:var(--red);color:white;border-color:transparent;box-shadow:0 5px 20px #ba43002e}
-.founderMap button[aria-pressed=true] svg {color:white}
+.founderMap button:nth-of-type(-n+2) img {filter:brightness(0)}
+.founderMap button[aria-pressed=true] img,.mentorStages button[aria-pressed=true] img {filter:brightness(0) invert(1)}
 .roleBrief {align-self:center;padding:clamp(24px,3vw,46px)}
 .roleBrief h3 {font-size:clamp(28px,3vw,42px);margin:8px 0 12px}
 .roleBrief p,.founderProfiles dd {font-size:16px;line-height:1.6}
 .roleBrief b {display:block;border-top:1px solid #eeded4;padding-top:20px;margin:20px 0 6px;font-size:16px}
 .founderProfiles {margin-top:32px;border-block:1px solid #eeded4}
 .founderProfiles h3, #peta-dukungan {font-size:clamp(25px,3vw,38px);margin:32px 0 18px}
-.founderProfiles dl>div {display:grid;grid-template-columns:40% 1fr;gap:16px;padding:14px 0;border-top:1px solid #f1eae4}
-.founderProfiles dt {font-size:16px;font-weight:700}
+.founderProfiles dl>div {display:grid;grid-template-columns:40% 1fr;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #f1eae4}
+.founderProfiles dt {display:flex;gap:16px;align-items:center;font-size:16px;font-weight:700}
+.founderProfiles dt img {flex:none;border-radius:14px;background:#fff1e4;object-fit:cover}
 @media(max-width:920px){
   .founderSupport {grid-template-columns:1fr}
-  .founderProfiles dl>div {grid-template-columns:1fr;gap:4px}
+  .founderProfiles dl>div {grid-template-columns:1fr;gap:6px;position:relative;padding-left:68px}
+  .founderProfiles dt img {position:absolute;top:14px;left:0;width:54px;height:54px}
 }
 @container(max-width:540px){
   .founderMap button {flex-direction:column;width:27%;min-height:63px;font-size:clamp(10px,3.25cqw,14px);border-radius:12px;padding:5px 2px}
-  .founderMap button svg {width:19px;height:19px}
+  .founderMap button img {width:19px;height:19px}
 }
 @media(max-width:600px){
   .founderMap:before {padding-top:102%}
   .founderMap button:nth-of-type(2){width:38%}
   .roleBrief {padding:20px}
 }
-.founderPortrait::before {
-  content: "";
-  position: absolute;
-  inset: -8% 0 8%;
-  background: url("/art/key-sm.webp") center / 100% 100% no-repeat;
-  z-index: 1;
-}
-.founderPortrait b {z-index:2}
-
 .mentorJourney {
   margin:32px 0 clamp(48px,6vw,84px);
   display:grid;
