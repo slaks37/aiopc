@@ -4509,3 +4509,38 @@ button.fileItem svg:last-child {
 .casePlan button small {min-width:0;font-size:13px}
 .caseSwitch button {font-size:13px;padding:9px 12px}
 }
+
+/* Mentoring and incubation share the participant's selected business. */
+@media(min-width:1001px) and (max-width:1240px){
+  .bar nav {gap:14px;font-size:13px}
+}
+.mentorSpace {margin-top:clamp(52px,7vw,106px)}
+.mentorSpace h2 {margin:12px 0 18px;font-size:clamp(31px,4.6vw,68px)}
+.mentorSpace h2 em {color:var(--red);font-style:normal}
+.mentorSpace>p {max-width:75ch}
+.mentorLab {display:grid;grid-template-columns: 42% 1fr; margin:32px 0 40px;overflow:hidden;border-radius:24px;background:#fff6ed}
+.mentorStory {position:relative;isolation:isolate;display:flex;align-items:end;background:#241e1d;color:white}
+.mentorStory .picture {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.mentorStory>div {padding:100px 8% 9%;background:linear-gradient(transparent,rgba(22,14,11,.94) 70%);width:100%}
+.mentorSpace small {font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--red)}
+.mentorStory small {color:#ffbd8a}
+.mentorStory blockquote {margin-top:12px;font-size:clamp(22px,2vw,32px);font-weight:700;line-height:1.28;letter-spacing:-.035em}
+.mentorReview {padding:clamp(22px,3vw,46px)}
+.mentorReview strong {font-size:21px;font-weight:800}
+.mentorReview .caseSwitch {margin:16px 0 26px}
+.mentorReview h3 {font-size:clamp(20px,1.8vw,27px);line-height:1.28;margin-top:8px}
+.mentorReview p,.mentorRhythm p {font-size:16px;line-height:1.6;margin-top:12px}
+.mentorRhythm {display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.mentorRhythm>div {border-top:2px solid #ff854b;padding-top:14px}
+.mentorRhythm h4 {font-size:19px;font-weight:800;letter-spacing:-.035em;margin-top:6px}
+.mentorSpace .mentorNotice {font-size:14px;max-width:none;margin-top:24px}
+@media(max-width:900px){.mentorRhythm{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.mentorLab {grid-template-columns:1fr}
+.mentorStory {min-height:300px}
+.mentorStory .picture {object-position:50% 27%}
+.mentorReview {padding:20px 16px}
+.mentorReview .caseSwitch button {padding:9px;font-size:12px}
+.mentorRhythm {grid-template-columns:1fr;gap:16px}
+.mentorRhythm p {margin-top:5px}
+}

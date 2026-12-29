@@ -85,6 +85,7 @@ export default function Nav() {
             "Jalur Bisnis",
             "Kurikulum",
             "AI Tools",
+            "Mentoring",
             "FAQ",
           ].map((label, i) => {
             const href = [
@@ -93,6 +94,7 @@ export default function Nav() {
               "",
               "/#kurikulum",
               "/#tools",
+              path === "/program" ? "/program#mentoring" : "/#mentoring",
               "/faq",
             ][i];
             return i === 2 ? (
@@ -128,8 +130,9 @@ export default function Nav() {
                 key={label}
                 className={
                   (
-                    path === "/" && ["#kurikulum", "#tools"].includes(hash)
-                      ? i === (hash === "#tools" ? 4 : 3)
+                    (path === "/" || path === "/program") &&
+                    ["#kurikulum", "#tools", "#mentoring"].includes(hash)
+                      ? href === path + hash
                       : href === path
                   )
                     ? "active"

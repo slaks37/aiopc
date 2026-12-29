@@ -419,57 +419,179 @@ const incubation = [
   ],
 ];
 
+const coaching = [
+  {
+    issue:
+      "Dapat pesanan 10 kantong kopi, tapi pembeli minta gratis ongkir. Masih untung?",
+    question:
+      "Dari harga Rp65.000 per kantong, berapa yang tersisa setelah biaya produk dan pengiriman?",
+    action:
+      "Jika biaya per kantong Rp55.000 dan ongkir Rp40.000, pesanan ini menyisakan Rp60.000 sebelum biaya tetap. Coba bandingkan dengan opsi ongkir ditanggung pembeli.",
+    proof: "Bawa kedua versi penawaran beserta respons pembeli.",
+    step: 3,
+  },
+  {
+    issue:
+      "Lima bengkel sudah mencoba aplikasi stok saya. Kenapa belum ada yang berlangganan?",
+    question:
+      "Saat stok menipis, fitur mana yang benar-benar dipakai pemilik bengkel untuk memutuskan kapan harus memesan?",
+    action:
+      "Tinjau catatan penggunaan bersama mentor. Minta AI merangkum masukan tanpa identitas pelanggan, lalu cek kembali rangkumannya. Tawarkan satu bulan berbayar untuk fitur yang paling sering dipakai.",
+    proof:
+      "Bawa jawaban tiap bengkel, termasuk alasan mereka menunda atau menolak.",
+    step: 2,
+  },
+];
+const sessions = [
+  [
+    "Setiap minggu",
+    "Klinik bisnis kelompok",
+    "Bahas kendala produk dan cara mencari pembeli bersama mentor dan sesama peserta.",
+  ],
+  [
+    "Setiap dua minggu",
+    "Evaluasi bersama mentor",
+    "Tinjau penawaran, penjualan, biaya, dan cara kamu memakai AI. Pilih satu perubahan untuk diuji.",
+  ],
+  [
+    "Setiap bulan",
+    "Sesi praktisi industri",
+    "Tanyakan cara memilih pemasok, menentukan harga, atau menjangkau pembeli di industrimu.",
+  ],
+  [
+    "Hari ke-90",
+    "Presentasi usaha",
+    "Tunjukkan hasil uji pasar dan jelaskan keputusanmu untuk melanjutkan, mengubah, atau menghentikan usaha.",
+  ],
+];
+
 function Incubation() {
   const [digital, setDigital] = useState(false);
   const [step, setStep] = useState(0);
   const [days, title, coffee, app, evidence] = incubation[step];
+  const sample = coaching[Number(digital)];
   return (
-    <section id="inkubasi" className="incubation">
-      <h3>Rencana inkubasi 90 hari</h3>
-      <p>
-        Pilih contoh usaha dan lihat apa yang bisa kamu uji setelah kelas.
-        Jadwal dan bentuk pendampingan masih dalam perencanaan.
-      </p>
-      <div className="caseSwitch" role="group" aria-label="Contoh usaha">
-        {["Kopi kantor", "Aplikasi bengkel"].map((label, i) => (
-          <button
-            key={label}
-            aria-pressed={digital === Boolean(i)}
-            onClick={() => setDigital(Boolean(i))}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="casePlan">
-        <div role="group" aria-label="Tahap inkubasi">
-          {incubation.map(([range, label], i) => (
-            <button
-              key={range}
-              onClick={() => setStep(i)}
-              aria-pressed={step === i}
+    <>
+      <section
+        id="mentoring"
+        className="mentorSpace"
+        aria-labelledby="mentor-title"
+      >
+        <div className="label">Mentoring MAXY · Rancangan program</div>
+        <h2 id="mentor-title">
+          Bawa masalah bisnismu.
+          <br />
+          <em>Bahas bersama mentor.</em>
+        </h2>
+        <p>
+          AI bisa membantumu menghitung biaya dan merangkum masukan. Bersama
+          mentor MAXY, kamu memeriksa asumsi di balik angka itu dan menentukan
+          apa yang perlu dicoba minggu ini.
+        </p>
+        <div className="mentorLab">
+          <div className="mentorStory">
+            <Pic src="people2" alt="Ilustrasi diskusi tentang catatan usaha" />
+            <div>
+              <small>Contoh pertanyaan peserta</small>
+              <blockquote>“{sample.issue}”</blockquote>
+            </div>
+          </div>
+          <div className="mentorReview">
+            <strong>Simulasi sesi mentoring</strong>
+            <div
+              className="caseSwitch"
+              role="group"
+              aria-label="Contoh sesi mentoring"
             >
-              <small>Hari {range}</small>
+              {["Kopi kantor", "Aplikasi bengkel"].map((name, i) => (
+                <button
+                  key={name}
+                  aria-pressed={digital === Boolean(i)}
+                  onClick={() => setDigital(Boolean(i))}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite">
+              <small>Pertanyaan mentor</small>
+              <h3>{sample.question}</h3>
+              <p>{sample.action}</p>
+              <p>
+                <b>Sesi berikutnya</b> · {sample.proof}
+              </p>
+            </div>
+            <a
+              className="ideaJump"
+              href="#inkubasi"
+              onClick={() => setStep(sample.step)}
+            >
+              Lihat latihan hari {incubation[sample.step][0]}{" "}
+              <ArrowRight size={17} />
+            </a>
+          </div>
+        </div>
+        <div className="mentorRhythm">
+          {sessions.map(([when, name, body]) => (
+            <div key={when}>
+              <small>{when}</small>
+              <h4>{name}</h4>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mentorNotice">
+          Contoh kasus ini untuk latihan. Jadwal, mentor, dan format
+          pendampingan belum ditetapkan.
+        </p>
+      </section>
+      <section id="inkubasi" className="incubation">
+        <h3>Rencana inkubasi 90 hari</h3>
+        <p>
+          Pilih contoh usaha dan lihat apa yang bisa kamu uji setelah kelas.
+          Jadwal dan bentuk pendampingan masih dalam perencanaan.
+        </p>
+        <div className="caseSwitch" role="group" aria-label="Contoh usaha">
+          {["Kopi kantor", "Aplikasi bengkel"].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={digital === Boolean(i)}
+              onClick={() => setDigital(Boolean(i))}
+            >
               {label}
             </button>
           ))}
         </div>
-        <article aria-live="polite" className={digital ? "purple" : "warm"}>
-          <Pic src={digital ? "products6" : "products2"} />
-          <small>
-            Hari {days} · {digital ? "Aplikasi bengkel" : "Kopi kantor"}
-          </small>
-          <h4>{title}</h4>
-          <p>{digital ? app : coffee}</p>
-          <strong>Hasil yang kamu catat</strong>
-          <p>{evidence}</p>
-          <a href={digital ? "/digital-business" : "/physical-commerce"}>
-            Lihat jalur {digital ? "bisnis digital" : "produk fisik"}{" "}
-            <ArrowRight size={17} />
-          </a>
-        </article>
-      </div>
-    </section>
+        <div className="casePlan">
+          <div role="group" aria-label="Tahap inkubasi">
+            {incubation.map(([range, label], i) => (
+              <button
+                key={range}
+                onClick={() => setStep(i)}
+                aria-pressed={step === i}
+              >
+                <small>Hari {range}</small>
+                {label}
+              </button>
+            ))}
+          </div>
+          <article aria-live="polite" className={digital ? "purple" : "warm"}>
+            <Pic src={digital ? "products6" : "products2"} />
+            <small>
+              Hari {days} · {digital ? "Aplikasi bengkel" : "Kopi kantor"}
+            </small>
+            <h4>{title}</h4>
+            <p>{digital ? app : coffee}</p>
+            <strong>Hasil yang kamu catat</strong>
+            <p>{evidence}</p>
+            <a href={digital ? "/digital-business" : "/physical-commerce"}>
+              Lihat jalur {digital ? "bisnis digital" : "produk fisik"}{" "}
+              <ArrowRight size={17} />
+            </a>
+          </article>
+        </div>
+      </section>
+    </>
   );
 }
 
