@@ -1,71 +1,109 @@
-import { Plus } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+
+const solutions = [
+  ["education", "AI Education", "Di MAXY Academy, kamu belajar memakai AI lewat proyek nyata."],
+  ["agent", "Agentic AI", "Agen AI membantu menjalankan tugas seperti merangkum pesanan."],
+  ["infrastructure", "AI Infrastructure", "Infrastruktur menyediakan data dan daya komputasi untuk menjalankan AI."],
+];
+
+const reach = [
+  ["/about/campus.jpeg", "450+", "Universitas mitra"],
+  ["/about/industry.png", "100+", "Perusahaan mitra"],
+  ["/mentoring/discussion.jpeg", "5.000+", "Talenta terlatih"],
+];
+
+const recognition = [
+  ["verified", "Intel", "MAXY Academy adalah mitra resmi Intel Skills for Innovation (SFI)."],
+  ["star", "HolonIQ by QS", "MAXY Academy masuk daftar Southeast Asia EdTech 50 pada 2025 dan 2026."],
+  ["shield", "Komdigi", "Komdigi menunjuk MAXY Academy untuk meluncurkan dan menyelenggarakan AI Talent Factory serta Korea-ASEAN Digital Academy."],
+];
 
 export function AboutMaxy() {
   return (
     <section id="tentang-maxy" aria-labelledby="maxy-title" className="wrap maxyIntro">
       <div className="maxyIntroGrid">
         <div>
-          <div className="label">Tentang MAXY</div>
-          <h2 id="maxy-title">Kenalan dengan <em>MAXY Academy.</em></h2>
+          <div className="label">Tentang MAXY AI · Full-stack AI company</div>
+          <h2 id="maxy-title">Cara kerja berubah. <em>Belajarnya juga.</em></h2>
           <p>
-            AI kini bisa menangani banyak tugas rutin. Di MAXY Academy, kamu
-            belajar memakai AI untuk menemukan kebutuhan pelanggan, menguji ide,
-            dan membuka peluang kerja atau usaha.
+            Saat AI menangani tugas rutin, kamu perlu tahu cara memakainya,
+            beradaptasi dengan cepat, dan menciptakan sesuatu yang orang butuhkan.
           </p>
-          <p>
-            MAXY AI adalah perusahaan AI <i>full-stack</i> dengan tiga lini
-            solusi. MAXY Academy berfokus pada pendidikan, sementara dua lini
-            lainnya mengembangkan agen dan infrastruktur AI.
-          </p>
+          <h3>Tiga lini MAXY AI</h3>
+          <dl className="maxySolutions">
+            {solutions.map(([icon, name, description]) => (
+              <div key={name}>
+                <dt>
+                  <img src={`/about/${icon}.png`} width="32" height="32" alt="" loading="lazy" />
+                  {name}
+                </dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="maxyCollage" aria-hidden="true">
           <img className="maxySignature" src="/academy.png" alt="" loading="lazy" />
           <img className="maxyArrow" src="/about/arrow.png" alt="" loading="lazy" />
-          <img className="maxyPeople" src="/about/talents.png" alt="" loading="lazy" />
-          <img className="maxyCode" src="/about/code.png" alt="" loading="lazy" />
+          <img className="maxyPeople" src="/mentoring/founder.png" alt="" loading="lazy" />
         </div>
       </div>
-      <dl className="maxyReach" aria-label="Jangkauan MAXY">
-        {[
-          ["5.000+", "Talenta terlatih"],
-          ["450+", "Universitas mitra"],
-          ["100+", "Perusahaan mitra"],
-        ].map(([value, label]) => (
+
+      <h3 className="maxyNetwork">Jaringan MAXY Academy</h3>
+      <dl className="maxyReach">
+        {reach.map(([image, value, label]) => (
           <div key={label}>
-            <dt>{label}</dt>
+            <dt><img src={image} alt="" loading="lazy" />{label}</dt>
             <dd>{value}</dd>
           </div>
         ))}
       </dl>
-      <details className="maxyPartners">
-        <summary>Mitra dan pengakuan MAXY Academy <Plus size={23} /></summary>
+      <div className="maxyPartners">
+        {recognition.map(([icon, name, description]) => (
+          <div key={name}>
+            <h4><img src={`/about/${icon}.png`} alt="" width="32" height="32" loading="lazy" />{name}</h4>
+            <p>{description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="maxyTbn">
         <div>
+          <div className="label">MAXY Academy × TBN Indonesia</div>
+          <h3>Belajar AI untuk membuka lapangan kerja.</h3>
           <p>
-            <strong>Intel dan HolonIQ by QS</strong>
-            MAXY Academy adalah mitra resmi Intel Skills for Innovation (SFI)
-            dan masuk daftar Southeast Asia EdTech 50 dari HolonIQ by QS pada
-            2025 dan 2026.
+            MAXY Academy mengajarkan cara memakai AI untuk bekerja dan berbisnis. TBN Indonesia
+            membantu kami menjangkau lebih banyak orang yang ingin membangun
+            usaha dari masalah di sekitar mereka.
           </p>
-          <p>
-            <strong>Komdigi</strong>
-            Kementerian Komunikasi dan Digital menunjuk MAXY Academy untuk
-            meluncurkan dan menyelenggarakan AI Talent Factory serta
-            Korea-ASEAN Digital Academy.
-          </p>
-          <p>
-            <strong>TBN Indonesia</strong>
-            Bersama TBN Indonesia, kami memperluas akses belajar agar lebih
-            banyak orang bisa memecahkan masalah di sekitarnya dan menciptakan
-            lapangan kerja.
-          </p>
+          <div className="maxyStickers" aria-hidden="true">
+            <img src="/about/parcel.png" alt="" loading="lazy" />
+            <img src="/about/code.png" alt="" loading="lazy" />
+          </div>
         </div>
-      </details>
-      <p className="maxyPath">
-        Untuk Gen Z, MAXY Academy menawarkan pelatihan singkat, sertifikasi
-        yang diakui, dan dukungan komunitas. Kami tidak menjanjikan hasil
-        instan. Di AI OPC, kamu menguji penawaran dan membahas respons
-        calon pembeli bersama mentor.
-      </p>
+        <div>
+          <h4>Jalur AI OPC untuk Gen Z</h4>
+          <p>
+            Kamu bisa mengikuti 32 jam pelatihan praktik sambil kuliah atau bekerja.
+            Misalnya, bantu kedai di dekat kampus membuat katalog digital,
+            tawarkan jasamu, lalu uji apakah pemiliknya mau membayar.
+          </p>
+          <ul>
+            {[
+              ["learning", "Belajar dengan arahan mentor"],
+              ["certificate", "Sertifikasi yang diakui"],
+              ["community", "Komunitas yang saling mendukung"],
+            ].map(([icon, text]) => (
+              <li key={text}>
+                <img src={`/about/${icon}.png`} alt="" width="28" height="28" loading="lazy" />
+                {text}
+              </li>
+            ))}
+          </ul>
+          <p>Program ini tidak menjanjikan hasil instan.</p>
+          <a href="#mentoring" className="ideaJump">Lihat cara kerja mentoring <ArrowDown size={18} /></a>
+        </div>
+      </div>
     </section>
   );
 }
