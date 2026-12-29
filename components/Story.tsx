@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { roles, type Catalog } from "@/lib/catalog";
 import { ScrollObjects } from "./ScrollObjects";
-import { FounderMap, FounderProfiles } from "./FounderMap";
+import { FounderMap, FounderProfiles, MentorJourney } from "./FounderMap";
 import { DeskStage } from "./DeskStage";
 import { Facts } from "./Explore";
 import { event } from "./Tracking";
@@ -480,10 +480,16 @@ function Incubation() {
       >
         <div className="label">Mentoring MAXY · Rancangan program</div>
         <h2 id="mentor-title">
-          Kamu memimpin usaha.
+          Bangun bisnis sendiri.
           <br />
-          <em>Siapa yang mendukungmu?</em>
+          <em>Tanpa harus berjalan sendiri.</em>
         </h2>
+        <p>
+          Pilih tahap untuk melihat siapa yang mendampingimu, dari latihan
+          pertama di kelas sampai membangun jaringan bersama alumni.
+        </p>
+        <MentorJourney digital={digital} setDigital={setDigital} />
+        <h3 id="peta-dukungan">Siapa yang mendukung usahamu?</h3>
         <p>
           Sebagai founder, kamu memegang keputusan akhir. Pilih satu peran untuk
           melihat bagaimana mentor MAXY, teknologi, mitra, pelanggan, dan

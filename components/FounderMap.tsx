@@ -16,7 +16,7 @@ const support = [
     icon: MessagesSquare,
     x: 16,
     y: 34,
-    help: "Mentor mengajakmu memeriksa angka dan menguji asumsi sebelum mengubah penawaran.",
+    help: "Mentor berbagi pengalaman, menguji asumsi harga dan biaya, serta membantu mengenali peluang kerja sama di industri.",
     coffee:
       "Apakah pesanan sepuluh kantong masih menguntungkan kalau kamu menanggung ongkir?",
     digital:
@@ -137,10 +137,107 @@ export function FounderMap({ digital }: { digital: boolean }) {
   );
 }
 
+const stages = [
+  {
+    when: "Selama 32 jam pelatihan",
+    who: "Trainer MAXY",
+    task: "Susun penawaran pertama",
+    body: "Trainer mendampingimu saat praktik dengan usaha sendiri. Kalian menentukan calon pembeli, menghitung biaya, lalu berlatih menyampaikan harga.",
+    coffee:
+      "Bagaimana kamu menawarkan empat kantong kopi untuk rapat Jumat agar pembeli tahu harga, ongkir, dan waktu kirim?",
+    app: "Bagaimana kamu mendemonstrasikan fitur pengingat stok dalam dua menit kepada pemilik bengkel?",
+    link: "#sesi-mentor",
+    action: "Coba simulasi mentoring",
+  },
+  {
+    when: "90 hari pertama",
+    who: "Mentor praktisi industri",
+    task: "Uji respons pasar",
+    body: "Bawa catatan penjualan ke klinik bisnis. Praktisi membantumu menilai respons pelanggan, membahas negosiasi, dan memeriksa margin. Mitra industri juga bisa mengusulkan mentor.",
+    coffee:
+      "Jika pembeli meminta gratis ongkir, berapa jumlah pesanan minimum agar biaya pengiriman tetap tertutup?",
+    app: "Lima bengkel mencoba aplikasi, tetapi belum ada yang membayar. Apa yang perlu kamu tanyakan sebelum mengubah harga?",
+    link: "#inkubasi",
+    action: "Jelajahi rencana 90 hari",
+  },
+  {
+    when: "Setelah program",
+    who: "Founder alumni",
+    task: "Bangun jaringan usaha",
+    body: "Alumni berbagi pengalaman mencari pelanggan dan membantu mengenalkanmu kepada calon mitra yang sesuai. Kamu juga bisa berbagi pengalaman dengan angkatan berikutnya.",
+    coffee:
+      "Sebelum meminta alumni mengenalkanmu ke pengelola kantor lain, bukti ketepatan pengiriman apa yang bisa kamu tunjukkan?",
+    app: "Apa yang perlu kamu siapkan agar alumni bisa memperkenalkan aplikasimu ke komunitas bengkel?",
+    link: "#peta-dukungan",
+    action: "Kenali jaringan pendukungmu",
+  },
+];
+
+export function MentorJourney({
+  digital,
+  setDigital,
+}: {
+  digital: boolean;
+  setDigital: (v: boolean) => void;
+}) {
+  const [index, choose] = useState(0);
+  const stage = stages[index];
+  return (
+    <div className="mentorJourney">
+      <div
+        className="mentorStages"
+        role="group"
+        aria-label="Tahap pendampingan"
+      >
+        {stages.map(({ when, who }, i) => (
+          <button
+            key={when}
+            aria-pressed={index === i}
+            onClick={() => choose(i)}
+          >
+            <span>0{i + 1}</span>
+            <div>
+              <small>{when}</small>
+              <strong>{who}</strong>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mentorExercise">
+        <div aria-live="polite">
+          <h3>{stage.task}</h3>
+          <p>{stage.body}</p>
+        </div>
+        <div
+          className="caseSwitch"
+          role="group"
+          aria-label="Usaha untuk latihan mentoring"
+        >
+          {["Kopi kantor", "Aplikasi bengkel"].map((name, i) => (
+            <button
+              key={name}
+              aria-pressed={digital === Boolean(i)}
+              onClick={() => setDigital(Boolean(i))}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <blockquote aria-live="polite">
+          “{digital ? stage.app : stage.coffee}”
+        </blockquote>
+        <a className="ideaJump" href={stage.link}>
+          {stage.action} <ArrowDown size={16} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function FounderProfiles() {
   return (
-    <details className="founderProfiles">
-      <summary>Siapa yang bisa terbantu dengan mentoring ini?</summary>
+    <section className="founderProfiles">
+      <h3>Apa yang bisa kamu bahas dengan mentor?</h3>
       <dl>
         {[
           [
@@ -148,12 +245,12 @@ export function FounderProfiles() {
             "Ubah pengalaman kerja menjadi paket konsultasi pertama.",
           ],
           [
-            "Anak muda dengan modal terbatas",
-            "Uji minat pembeli dengan prapesan sebelum membeli stok.",
+            "Gen Z dengan keterampilan digital dan modal terbatas",
+            "Tentukan harga yang menutup biaya dan uji minat pembeli lewat prapesan.",
           ],
           [
             "Pemilik usaha keluarga",
-            "Cari sumber pendapatan baru dari produk yang sudah ada.",
+            "Uji satu produk baru atau coba kanal penjualan lain untuk menambah penghasilan keluarga.",
           ],
           [
             "Spesialis, kreator, dan pekerja lepas",
@@ -170,6 +267,6 @@ export function FounderProfiles() {
           </div>
         ))}
       </dl>
-    </details>
+    </section>
   );
 }
