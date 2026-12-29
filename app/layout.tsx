@@ -35,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <div>
               <strong>Informasi</strong>
+              <a href="/#tentang-maxy">Tentang MAXY</a>
               <a href="/faq">FAQ</a>
               <a href="/privacy">Privasi</a>
               <a href="/terms">Ketentuan</a>

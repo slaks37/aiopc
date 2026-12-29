@@ -4635,3 +4635,35 @@ button.fileItem svg:last-child {
   .mentorExercise {padding:24px 18px}
   .mentorExercise .caseSwitch button {font-size:12px;padding:8px}
 }
+
+.maxyIntro {border-top:1px solid var(--line);padding-block:clamp(52px,6vw,92px)}
+.maxyIntroGrid {display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:6%}
+.maxyIntro h2 em {color:var(--red);font-style:normal;display:block}
+.maxyIntroGrid p {margin-top:18px;max-width:55ch}
+.maxyCollage {
+  position:relative;isolation:isolate;aspect-ratio:1.32;overflow:hidden;
+  border-radius:28px;background:radial-gradient(#d9c9f3 1px,transparent 1.3px) 0 0/18px 18px,var(--lilac);
+}
+.maxyCollage:before {content:"";position:absolute;inset:22% 12% -30%;background:#ff994a;border-radius:50%}
+.maxyCollage img {position:absolute}
+.maxySignature {width:26%;left:6%;top:6%;transform:rotate(-5deg);box-shadow:0 5px 12px #48306316}
+.maxyPeople {width:86%;bottom:-3%;left:7%}
+.maxyArrow {width:19%;right:6%;top:5%;transform:rotate(8deg)}
+.maxyCode {width:14%;right:5%;bottom:6%;transform:rotate(19deg)}
+.maxyReach,.maxyPartners>div {display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.maxyReach {padding:30px 0;border-block:1px solid var(--line);margin-top:40px}
+.maxyReach div {display:flex;flex-direction:column-reverse;justify-content:end}
+.maxyReach dd {font-size:clamp(34px,4vw,64px);font-weight:800;letter-spacing:-.06em;line-height:1.1;color:var(--red)}
+.maxyReach dt {margin-top:6px;font-weight:700}
+.maxyPartners {border-bottom:1px solid var(--line)}
+.maxyPartners summary {padding:22px 0}
+.maxyPartners strong {display:block;color:var(--ink);margin-bottom:6px}
+.maxyPartners>div {font-size:16px;padding-bottom:28px}
+.maxyPath {margin-top:24px;max-width:85ch}
+@media(max-width:850px){
+  .maxyIntroGrid,.maxyPartners>div {grid-template-columns:1fr;gap:22px}
+  .maxyCollage {width:min(100%,510px);justify-self:center}
+  .maxyReach {margin-top:26px;padding:22px 0;gap:8px}
+  .maxyReach dd {font-size:clamp(24px,6.6vw,40px)}
+  .maxyReach dt {font-size:clamp(12px,2.7vw,16px);line-height:1.45}
+}

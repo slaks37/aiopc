@@ -1,3 +1,4 @@
+import { AboutMaxy } from "./AboutMaxy";
 import { DemoProvider } from "./TeamDemo";
 import { Partner, Toolbox } from "./Lab";
 import { DeskStage } from "./DeskStage";
@@ -51,6 +52,7 @@ export function Site({
         <Explorer data={d} compact />
         <Invite />
         <Curriculum data={d} />
+        <AboutMaxy />
         <Growth data={d} />
         <Join data={d} />
         <FAQ data={d} />
@@ -97,6 +99,7 @@ export function Site({
         <Tracks data={d} />
         <Toolbox />
         <Curriculum data={d} />
+        <AboutMaxy />
         <Growth data={d} />
         <Closing data={d} />
         <MotionStory />
