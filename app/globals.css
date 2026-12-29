@@ -4487,3 +4487,25 @@ button.fileItem svg:last-child {
   .mapField .division:nth-of-type(3) span,
   .mapField .division:nth-of-type(7) span { top: calc(100% + 2px); bottom: auto; }
 }
+.incubation {margin-top:64px;border-top:1px solid var(--line);padding-top:40px}
+.incubation>p {max-width:68ch;margin-top:12px}
+.caseSwitch {display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}
+.caseSwitch button {border:1px solid #dccfc6;border-radius:40px;font-size:15px;font-weight:750;padding:10px 17px}
+.caseSwitch [aria-pressed=true] {background:#181725;color:white}
+.casePlan {display:grid;grid-template-columns:2fr 3fr;gap:32px}
+.casePlan button {display:flex;width:100%;align-items:center;text-align:left;font-weight:720;font-size:16px;padding:18px 10px;border-bottom:1px solid #e9ded5}
+.casePlan button small {min-width:106px;font-weight:600}
+.casePlan button[aria-pressed=true],.casePlan button:hover {color:var(--red);background:#fff5ec}
+.casePlan article {padding:clamp(20px,3vw,44px);border-radius:24px;align-self:stretch}
+.casePlan article .picture {float:right;width:26%;aspect-ratio:1;height:auto;margin:0 0 12px 16px;border-radius:16px}
+.casePlan h4 {font-size:clamp(24px,2.6vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.04em;margin:12px 0 18px}
+.casePlan p {font-size:16px;line-height:1.6}
+.casePlan strong,.casePlan a {clear:both;display:flex;align-items:center;gap:6px;font-size:16px;margin:22px 0 5px;font-weight:800}
+.casePlan a {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){
+.casePlan {grid-template-columns:1fr;gap:16px}
+.casePlan>div {display:flex;flex-wrap:wrap;gap:5px}
+.casePlan button {width:auto;border:1px solid #e9ded5;border-radius:8px;font-size:0;padding:10px}
+.casePlan button small {min-width:0;font-size:13px}
+.caseSwitch button {font-size:13px;padding:9px 12px}
+}

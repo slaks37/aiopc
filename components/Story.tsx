@@ -367,6 +367,112 @@ export function Industry({ data }: { data: Catalog }) {
     </section>
   );
 }
+const incubation = [
+  [
+    "1–7",
+    "Siapkan penawaran",
+    "Kirim katalog kopi 250 g ke pengelola pantry kantor. Cantumkan harga per kantong, batas pemesanan, dan jadwal kirim.",
+    "Siapkan demo pencatat stok untuk bengkel. Tunjukkan bagaimana pemilik bisa melihat suku cadang yang hampir habis.",
+    "Satu penawaran yang bisa langsung dicoba calon pembeli.",
+  ],
+  [
+    "8–14",
+    "Uji kebutuhan pembeli",
+    "Tanyakan kepada lima pengelola kantor kapan mereka membeli kopi, berapa banyak, dan siapa yang menyetujui pesanan.",
+    "Amati cara lima pemilik bengkel mengecek persediaan. Catat bagian yang paling sering menyebabkan salah pesan.",
+    "Lima catatan wawancara dan satu masalah yang paling sering muncul.",
+  ],
+  [
+    "15–30",
+    "Tawarkan uji coba berbayar",
+    "Tawarkan paket empat kantong untuk rapat Jumat. Pastikan pembeli menyetujui jumlah, ongkir, dan tanggal pengiriman.",
+    "Tawarkan pemakaian satu bulan untuk satu cabang. Sepakati fitur yang bisa dipakai, biaya, dan bantuan yang tersedia.",
+    "Catatan penawaran dan bukti pembayaran jika pelanggan setuju. Jika belum, catat alasannya.",
+  ],
+  [
+    "31–45",
+    "Periksa biaya dan harga",
+    "Kurangi harga jual dengan biaya kopi, kemasan, dan pengiriman yang kamu tanggung. Bandingkan margin pesanan satuan dan paket.",
+    "Hitung biaya server dan waktu bantuan per bengkel. Bandingkan dengan biaya langganan yang bersedia dibayar pelanggan.",
+    "Perhitungan margin dan satu perubahan harga atau biaya untuk diuji.",
+  ],
+  [
+    "46–60",
+    "Cari tahu alasan pelanggan kembali",
+    "Hubungi pembeli menjelang stok habis. Tanyakan apakah mereka mau memesan ulang atau mengubah jumlahnya.",
+    "Cek fitur yang benar-benar digunakan. Tanyakan manfaat yang membuat pelanggan ingin memperpanjang langganan.",
+    "Jumlah pesanan ulang atau perpanjangan dan alasan pelanggan berhenti.",
+  ],
+  [
+    "61–75",
+    "Coba kanal penjualan baru",
+    "Bandingkan penawaran langsung ke kantor dengan kerja sama pemasok konsumsi rapat.",
+    "Minta komunitas bengkel menjadwalkan demo singkat. Bandingkan responsnya dengan kunjungan langsung.",
+    "Perbandingan jumlah calon pembeli, transaksi, dan biaya tiap kanal.",
+  ],
+  [
+    "76–90",
+    "Putuskan langkah berikutnya",
+    "Tinjau margin, pesanan ulang, dan ketepatan pengiriman sebelum menambah stok atau menawarkan paket baru.",
+    "Tinjau pelanggan aktif, pendapatan berulang, dan beban dukungan sebelum menambah fitur.",
+    "Paparan hasil uji pasar dan keputusan untuk melanjutkan, memperbaiki, mengubah arah, atau berhenti.",
+  ],
+];
+
+function Incubation() {
+  const [digital, setDigital] = useState(false);
+  const [step, setStep] = useState(0);
+  const [days, title, coffee, app, evidence] = incubation[step];
+  return (
+    <section id="inkubasi" className="incubation">
+      <h3>Rencana inkubasi 90 hari</h3>
+      <p>
+        Pilih contoh usaha dan lihat apa yang bisa kamu uji setelah kelas.
+        Jadwal dan bentuk pendampingan masih dalam perencanaan.
+      </p>
+      <div className="caseSwitch" role="group" aria-label="Contoh usaha">
+        {["Kopi kantor", "Aplikasi bengkel"].map((label, i) => (
+          <button
+            key={label}
+            aria-pressed={digital === Boolean(i)}
+            onClick={() => setDigital(Boolean(i))}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="casePlan">
+        <div role="group" aria-label="Tahap inkubasi">
+          {incubation.map(([range, label], i) => (
+            <button
+              key={range}
+              onClick={() => setStep(i)}
+              aria-pressed={step === i}
+            >
+              <small>Hari {range}</small>
+              {label}
+            </button>
+          ))}
+        </div>
+        <article aria-live="polite" className={digital ? "purple" : "warm"}>
+          <Pic src={digital ? "products6" : "products2"} />
+          <small>
+            Hari {days} · {digital ? "Aplikasi bengkel" : "Kopi kantor"}
+          </small>
+          <h4>{title}</h4>
+          <p>{digital ? app : coffee}</p>
+          <strong>Hasil yang kamu catat</strong>
+          <p>{evidence}</p>
+          <a href={digital ? "/digital-business" : "/physical-commerce"}>
+            Lihat jalur {digital ? "bisnis digital" : "produk fisik"}{" "}
+            <ArrowRight size={17} />
+          </a>
+        </article>
+      </div>
+    </section>
+  );
+}
+
 export function Growth({ data }: { data: Catalog }) {
   const [i, set] = useState(0);
   const levels = [
@@ -426,34 +532,7 @@ export function Growth({ data }: { data: Catalog }) {
             </article>
           ))}
         </div>
-        <h3 className="mt-12">Rencana inkubasi 90 hari</h3>
-        <p>
-          Masih dalam perencanaan. Jadwal dan bentuk pendampingan belum
-          ditetapkan.
-        </p>
-        <div className="roadmap">
-          {[
-            "Business Activation",
-            "Market Testing",
-            "Commercial Validation",
-            "Business Optimization",
-            "Customer Retention",
-            "Market Expansion",
-            "Business Evaluation",
-          ].map((x, n) => (
-            <div key={x}>
-              <small>
-                Hari{" "}
-                {
-                  ["1–7", "8–14", "15–30", "31–45", "46–60", "61–75", "76–90"][
-                    n
-                  ]
-                }
-              </small>
-              {x}
-            </div>
-          ))}
-        </div>
+        <Incubation />
       </section>
       <section className="warm">
         <div className="wrap space pair">
