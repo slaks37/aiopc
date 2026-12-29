@@ -163,60 +163,147 @@ export function extraRows(x: Case, id: number) {
 
 // Each branch has three forks, with two work items per fork.
 const hubs = [
-  [360, 105],
-  [502, 141],
-  [560, 240],
-  [502, 339],
-  [360, 375],
-  [218, 339],
-  [160, 240],
-  [218, 141],
+  [360, 155],
+  [487, 188],
+  [528, 287],
+  [487, 386],
+  [360, 419],
+  [233, 386],
+  [192, 287],
+  [233, 188],
 ];
-function Branch({ index }: { index: number }) {
+
+function FlowLine({ d }: { d: string }) {
+  return (
+    <>
+      <path d={d} />
+      <path className="signal" pathLength={100} d={d} />
+    </>
+  );
+}
+
+function Branch({ index, active }: { index: number; active: boolean }) {
   const [x, y] = hubs[index];
   const a = (index * Math.PI) / 4;
-  const h = index % 4 === 0 ? 0.87 : index % 2 === 0 ? 1.08 : 0.86;
   function point(r: number, s: number) {
     return [
-      Math.round(x + (r * Math.sin(a) + s * Math.cos(a)) * h),
-      Math.round(y + (-r * Math.cos(a) + s * Math.sin(a)) * h),
+      Math.round(x + r * Math.sin(a) + s * Math.cos(a)),
+      Math.round(y - r * Math.cos(a) + s * Math.sin(a)),
     ];
   }
   return (
     <g className="channels">
-      <path className="trunk" d={`M360 240 L${x} ${y}`} />
-      <path className="signal" pathLength={100} d={`M360 240 L${x} ${y}`} />
-      {[-1, 0, 1].map((side) => {
-        const [u, v] = point(67 - Math.abs(side) * 16, side * 64);
+      {!active && <FlowLine d={`M360 287 L${x} ${y}`} />}
+      {!active &&
+        [-1, 0, 1].map((side) => {
+          const [u, v] = point(78 - Math.abs(side) * 15, side * 68);
+          return (
+            <g className="limb" key={side}>
+              <FlowLine d={`M${x} ${y} Q${point(35, 0).join(" ")} ${u} ${v}`} />
+              {[-1, 1].map((t) => {
+                const [b, c] = point(
+                  119 - 9 * side * side + 11 * t,
+                  side * 88 + t * 22,
+                );
+                return (
+                  <g key={t}>
+                    <FlowLine d={`M${u} ${v} L${b} ${c}`} />
+                    <circle cx={b} cy={c} r={t === 1 ? 4 : 3} />
+                  </g>
+                );
+              })}
+              <circle cx={u} cy={v} r="4.5" className="fork" />
+            </g>
+          );
+        })}
+      {active && (
+        <>
+          <TaskTree index={index} />
+          <TaskTree index={index} compact />
+        </>
+      )}
+    </g>
+  );
+}
+
+// Reflect the same three layouts across the axes so the active division
+// stays in its original position when the task names expand.
+function TaskTree({
+  index,
+  compact = false,
+}: {
+  index: number;
+  compact?: boolean;
+}) {
+  const [x, y] = hubs[index];
+  const lateral = !compact && (index === 2 || index === 6);
+  const left = !compact && x < 360;
+  const bottom = y > 287 || (compact && index === 6);
+  const groups = divisions[order[index]].groups;
+  return (
+    <g className="taskTree" data-compact={compact}>
+      {groups.map(([name, first, second], i) => {
+        const col = compact
+          ? 25 + i * 235
+          : lateral
+            ? 565
+            : index % 2
+              ? [260, 443, 560][i]
+              : [85, 292, 503][i];
+        const row = compact
+          ? 57
+          : lateral
+            ? 141 + i * 110
+            : index % 2 && i === 2
+              ? 146
+              : 80;
+        const u = left ? 720 - col : col;
+        const v = bottom ? 574 - row : row;
+        const dx = left ? -1 : 1;
+        const dy = bottom || lateral ? 1 : -1;
+        const step = compact ? 54 : 30;
+        const middle = compact
+          ? [x, v + (y - v) * 0.15]
+          : lateral
+            ? [x, v]
+            : index % 2
+              ? [u, y]
+              : [(u + x) / 2, v];
+        // A single path keeps each pulse moving through both junctions.
+        const route = `M360 287 L${x} ${y} Q${middle.join(" ")} ${u} ${v} l${12 * dx} ${step * dy} l${-8 * dx} ${step * dy}`;
         return (
-          <g className="limb" key={side}>
-            <path d={`M${x} ${y} Q${point(30, 0).join(" ")} ${u} ${v}`} />
-            <path
-              className="signal split"
-              pathLength={100}
-              d={`M${x} ${y} Q${point(30, 0).join(" ")} ${u} ${v}`}
-            />
-            {[-1, 1].map((t) => {
-              const [b, c] = point(
-                99 - 8 * side * side + 7 * t,
-                side * 76 + t * 19,
-              );
-              const path = `M${u} ${v} L${b} ${c}`;
+          <g className="taskArm" key={name} textAnchor={left ? "end" : "start"}>
+            <FlowLine d={route} />
+            {[name, first, second].map((label, j) => {
+              const tx = u + [0, 12, 4][j] * dx;
+              const ty = v + j * step * dy;
               return (
-                <g key={t}>
-                  <path d={path} />
-                  <path className="signal leaf" pathLength={100} d={path} />
-                  <circle cx={b} cy={c} r={t === 1 ? 3.6 : 2.5} />
+                <g key={label}>
+                  <circle
+                    cx={tx}
+                    cy={ty}
+                    r={j ? 4 : 6}
+                    className={j ? undefined : "fork"}
+                  />
+                  <text
+                    x={tx + (compact ? 16 : 11) * dx}
+                    y={ty + (compact ? 7 : 4.5)}
+                    textLength={compact && label.length >= 16 ? 193 : undefined}
+                    lengthAdjust="spacingAndGlyphs"
+                    className={j ? "taskName" : "teamName"}
+                  >
+                    {label}
+                  </text>
                 </g>
               );
             })}
-            <circle cx={u} cy={v} r="4.5" className="fork" />
           </g>
         );
       })}
     </g>
   );
 }
+
 export const brands = [
   { name: "Muse", icon: "/agents/muse.svg" },
   { name: "GPT Dots", icon: "/agents/dots.svg" },
@@ -261,8 +348,10 @@ export function Network({
   useEffect(() => {
     if (!auto || !visible) return;
     const timer = setInterval(() => {
-      if (!document.hidden)
-        select(order[(order.indexOf(active) + 1) % order.length]);
+      if (!document.hidden) {
+        const next = order.indexOf(active) + 1;
+        select(order[next] ?? -1);
+      }
     }, 6200);
     return () => clearInterval(timer);
   }, [active, auto, visible, select, x]);
@@ -273,7 +362,7 @@ export function Network({
   const current = divisions[active];
   const brand = brands[provider];
   return (
-    <div className="teamFlow" ref={root}>
+    <div className="teamFlow" ref={root} data-running={auto}>
       <div className="mapBar">
         <button
           className="autoDemo"
@@ -289,19 +378,19 @@ export function Network({
         </span>
       </div>
       <div className="mapField" data-focus={!!current} data-visible={visible}>
-        <svg viewBox="0 0 720 480" aria-hidden="true" className="connections">
+        <svg viewBox="0 0 720 574" aria-hidden="true" className="connections">
           <ellipse
             cx="360"
-            cy="240"
-            rx="200"
-            ry="135"
+            cy="287"
+            rx="168"
+            ry="132"
             stroke="#edc6a9"
             fill="none"
             strokeDasharray="2 6"
           />
           {order.map((id, index) => (
             <g key={id} data-active={id === active}>
-              <Branch index={index} />
+              <Branch index={index} active={id === active} />
             </g>
           ))}
         </svg>
@@ -327,7 +416,7 @@ export function Network({
               key={id}
               style={{
                 left: (left / 720) * 100 + "%",
-                top: (top / 480) * 100 + "%",
+                top: (top / 574) * 100 + "%",
               }}
               aria-pressed={active === id}
               onFocus={() => {

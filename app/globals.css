@@ -3781,7 +3781,7 @@ button.fileItem svg:last-child {
 }
 .mapField {
   position: relative;
-  aspect-ratio: 3/2;
+  aspect-ratio: 720/574;
   width: 100%;
   align-self: center;
   isolation: isolate;
@@ -3817,11 +3817,8 @@ button.fileItem svg:last-child {
   stroke-linecap: round;
   stroke-dasharray: 1 99;
 }
-.channels .leaf {
-  stroke-width: 3;
-}
 .mapField[data-focus="true"] g[data-active="false"] .channels {
-  opacity: 0.24;
+  opacity: 0.15;
 }
 .mapField g[data-active="true"] .channels {
   stroke: #eb5a0d;
@@ -4068,10 +4065,10 @@ button.fileItem svg:last-child {
 @media (prefers-reduced-motion: no-preference) {
   @keyframes signalTravel {
     from {
-      stroke-dashoffset: -24;
+      stroke-dashoffset: 0;
     }
     to {
-      stroke-dashoffset: -98;
+      stroke-dashoffset: -100;
     }
   }
   @keyframes orbitSpin {
@@ -4157,12 +4154,13 @@ button.fileItem svg:last-child {
     padding: 12px 12px 0;
   }
   .mapField {
-    aspect-ratio: 1.25;
-    margin: 14px 0;
+    aspect-ratio: 1;
+    margin-block: min(13%, 69px);
   }
   .mapField .connections {
-    transform: scaleY(1.2);
+    transform: scaleY(1.254);
   }
+
   .mapField .division {
     min-height: 29px;
     min-width: 29px;
@@ -4381,61 +4379,42 @@ button.fileItem svg:last-child {
   color: #846c5e;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pathPulse {
-    from {
-      stroke-dashoffset: 0;
-    }
-    to {
-      stroke-dashoffset: -100;
-    }
+  .mapField[data-visible="true"] g[data-active="true"] .signal {
+    animation: signalTravel 3.1s linear infinite;
+    stroke-dasharray: .25 24.75;
+    stroke-width: 4.5;
   }
-  @keyframes activePath {
-    0%,
-    34% {
-      opacity: 0.25;
-    }
-    44%,
-    91% {
-      opacity: 1;
-    }
+  .mapField[data-visible="true"] .taskTree {
+    animation: stageReveal .35s backwards;
   }
-  @keyframes activeWork {
-    0%,
-    34%,
-    95% {
-      background-color: #fff3e8;
-      color: #8a340d;
-    }
-    45%,
-    85% {
-      background-color: #b43b00;
-      color: white;
-    }
+  @keyframes workPulse {
+    0%, 30% { background: #ffe1c8; color: #942e00; }
+    42%, 100% { background: #fff3e8; color: #8a340d; }
   }
-  .mapField[data-visible="true"] g[data-active="true"] .trunk + .signal {
-    animation: signalTravel 1.9s linear infinite;
+  .teamFlow:where([data-running="true"]) .workGroup span {
+    animation: workPulse 6.2s infinite;
   }
-  .mapField[data-visible="true"] g[data-active="true"] .limb .signal {
-    animation: pathPulse 1.9s linear infinite;
-    stroke-width: 4;
-  }
-  .mapField[data-visible="true"] g[data-active="true"] .limb .leaf {
-    animation-delay: 0.9s;
-  }
-  .mapField[data-visible="true"] g[data-active="true"] .limb {
-    animation: activePath 6.2s 1 both;
-  }
-  .mapField[data-visible="true"] g[data-active="true"] .limb:nth-of-type(1),
-  .teamFlow:has(.mapField[data-visible="true"]) .workGroup:nth-of-type(1) span {
-    animation-delay: -1.5s;
-  }
-  .mapField[data-visible="true"] g[data-active="true"] .limb:nth-of-type(2),
-  .teamFlow:has(.mapField[data-visible="true"]) .workGroup:nth-of-type(2) span {
-    animation-delay: -0.7s;
-  }
-  .teamFlow:has(.mapField[data-visible="true"]) .workGroup span {
-    animation: activeWork 6.2s 1;
-  }
+  .teamFlow .workGroup:nth-of-type(2) span { animation-delay: 2s; }
+  .teamFlow .workGroup:nth-of-type(3) span { animation-delay: 4s; }
+}
+.taskTree text {
+  font-size: 13px;
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: #fffaf4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  fill: #422c21;
+}
+.taskTree .teamName { fill: #a03604; font-size: 14px; font-weight: 850; }
+@container (min-width: 540px) {
+  .taskTree[data-compact="true"] { display: none; }
+}
+@container (max-width: 539px) {
+  .taskTree[data-compact="false"] { display: none; }
+  .taskTree .taskName, .taskTree .teamName { font-size: 21px; stroke-width: 8px; }
+  .taskTree .teamName { font-size: 23px; }
+  .taskTree text { transform-box: fill-box; transform-origin: center; transform: scaleY(.84); }
 }
 .practiceName {
   display: flex;
@@ -4446,7 +4425,7 @@ button.fileItem svg:last-child {
 .brandPicker {
   left: 50%;
   top: 50%;
-  width: 29cqw;
+  width: 26cqw;
   aspect-ratio: 1;
   background: #f3f7ff;
   border: clamp(1.5px, .4cqw, 3px) solid #1267ee;
@@ -4454,14 +4433,14 @@ button.fileItem svg:last-child {
 }
 .brandPicker button {
   position: absolute;
-  top: 46%;
+  top: 45%;
   left: 29%;
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
   gap: .6cqw;
   white-space: nowrap;
-  font-size: clamp(11px, 1.86cqw, 15px);
+  font-size: clamp(9px, 1.61cqw, 14px);
   font-weight: 780;
   letter-spacing: -.03em;
   line-height: 1.1;
@@ -4472,8 +4451,8 @@ button.fileItem svg:last-child {
 .brandPicker button:last-child { left: 71%; }
 .brandPicker img {
   display: block;
-  width: 7cqw;
-  height: 7cqw;
+  width: 6.4cqw;
+  height: 6.4cqw;
   padding: 1.26cqw;
   border-radius: 50%;
   background: white;
@@ -4486,12 +4465,19 @@ button.fileItem svg:last-child {
   transform: translateY(-1px);
 }
 @media(max-width:640px) {
-  .brandPicker { width: 34cqw; }
-  .brandPicker button { font-size: clamp(8px, 2.5cqw, 12px); }
+  .brandPicker { width: 31cqw; }
+  .brandPicker button { font-size: clamp(7.5px, 2.38cqw, 12px); }
   .brandPicker button:first-child { top: 7%; }
   .brandPicker button:nth-child(2) { left: 30%; }
   .brandPicker button:last-child { left: 70%; }
-  .brandPicker img { width: 8cqw; height: 8cqw; padding: 1.4cqw; }
+  .brandPicker img { width: 7cqw; height: 7cqw; padding: 1.4cqw; }
   .brandPicker button:not(:first-child) { top: 44%; }
   .brandPicker button:not(:first-child) span { white-space: normal; width: 4em; }
+}
+
+
+@media (max-width: 760px) {
+
+  .mapField .division:nth-of-type(3) span,
+  .mapField .division:nth-of-type(7) span { top: calc(100% + 2px); bottom: auto; }
 }
